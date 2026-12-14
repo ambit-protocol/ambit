@@ -1,0 +1,14 @@
+{
+  "log_id": "log:refunds",
+  "log_key": "97d95216e8c24ba8789136fa07e85ac08ca90d3051b2bb8c01c76095170c92cc",
+  "witness_url": "https://cll-witness.example",
+  "witness_key": "d02fe7b3ae83c9fdf3158049e688a5c8a68c04dea3955e20280c2c75b785f880",
+  "checkpoint_sha256": "dfd73e3563b6a874dd98da42565799b3ed612562ba5853e3c62fe9b06d803c6e",
+  "first_seq": 1,
+  "last_seq": 3,
+  "presented": [
+    "facccb76b7a5fa1a5b915e8b4dc8e26f09650dd0ea14f6baf30467ef793e6d5d",
+    "576fcca14d81763271790e56739dce7bc082789d5ae3b7235e0f7e48ad36beec",
+    "3951d98d01ed51f80b6ab18af8e77750075028fae293cc4d4e984046555653b2"
+  ]
+}

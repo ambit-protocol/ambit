@@ -1,0 +1,30 @@
+{
+  "checkpoint": {
+    "log_id": "log:refunds",
+    "mmr_size": 4,
+    "root": "6d8f58f1c777390b6c46cbca49852c710c635fbe9e2ea95b967941d0774676dd",
+    "prev_size": 0,
+    "prev_root": "",
+    "key_id": "97d95216e8c24ba8789136fa07e85ac08ca90d3051b2bb8c01c76095170c92cc",
+    "timestamp": "2026-12-14T15:00:00Z",
+    "cose": "0oRYZKQDeB9hcHBsaWNhdGlvbi9jbGwtY2hlY2twb2ludCtjYm9yD6IBa2xvZzpyZWZ1bmRzAmtsb2c6cmVmdW5kcwRYIJfZUhbowkuoeJE2-gfoWsCMqQ0wUbK7jAHHYJUXDJLMASegWKymZGtpbmRuY2xsLWNoZWNrcG9pbnRobG9nX3NpemUEaWlzc3VlZF9hdHQyMDI2LTEyLTE0VDE1OjAwOjAwWmlwcmV2X3NpemUAamNvbW1pdG1lbnRYRYJYIPEf7F6uP40c4kgUXAfDnpiQSyBqI596ZKeXsgBTiGGOWCChc1cvtDgAdXNYSxlHiquRNiFZ_FKXrEY4BM7u874Q5m9wcmV2X2NvbW1pdG1lbnRAWEA5ePYAMWSe-C60AqfnqcTW1Tseu5ZDcMMZ9s5JrYy1Ii-S2OXcr2uSE-DB9Nm9HoH5ES3j0tJ6PBwhqJKg6bwF",
+    "witnesses": [
+      {
+        "ts_url": "https://cll-witness.example",
+        "entry_hash": "5d93a5001fd44130970600cb1a677e911a461cb0577b3e0aa8e927909062bf56",
+        "receipt_b64": "0oRHohkBiwEBJ6EZAYyhIIFYSIMDAYJYIObeSqyXmWCXUojbxOfdw6Akkyj6QWCjiVUNS/5TxqV5WCC8mWL4r0yaJUiSCxX1BZr9SIv1AFh8zsC912D5J6kkf/ZYQK1q3eEPIubClBL866TNHF3Capg5DSEjB4z6F8OegneReYpjCr1TP3pw60fCYIS6CJkguA939J0ujzwEMGpLFAs=",
+        "leaf_index": 1,
+        "tree_size": 3
+      }
+    ]
+  },
+  "body_digests": [
+    "facccb76b7a5fa1a5b915e8b4dc8e26f09650dd0ea14f6baf30467ef793e6d5d",
+    "576fcca14d81763271790e56739dce7bc082789d5ae3b7235e0f7e48ad36beec",
+    "3951d98d01ed51f80b6ab18af8e77750075028fae293cc4d4e984046555653b2"
+  ],
+  "witness_path": [
+    "e6de4aac979960975288dbc4e7ddc3a0249328fa4160a389550d4bfe53c6a579",
+    "bc9962f8af4c9a2548920b15f5059afd488bf500587ccec0bdd760f927a9247f"
+  ]
+}

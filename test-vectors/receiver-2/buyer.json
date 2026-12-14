@@ -1,0 +1,46 @@
+{
+  "profile": "ambit-expectation-v1",
+  "evaluated_at": 1797242400,
+  "action": {
+    "id": "order-19",
+    "tool_path": "checkout.complete",
+    "semantics": {
+      "operation": "purchase",
+      "target": "shop-8",
+      "amount": {
+        "unit": "USD",
+        "scale": "2",
+        "value": "2500"
+      }
+    }
+  },
+  "approval": {
+    "id": "approval:order-19",
+    "decision": "approve",
+    "approver": "reviewer-1",
+    "delegation_ref": "delegation:checkout",
+    "action_id": "order-19",
+    "semantic_fingerprint": "9157fef014a83ab177767dccad4369376943c6495e161601ef238293e33454b6"
+  },
+  "delegation": {
+    "id": "delegation:checkout",
+    "approver": "reviewer-1",
+    "tool_path": "checkout.complete",
+    "operation": "purchase",
+    "target": "shop-8",
+    "limit": {
+      "unit": "USD",
+      "scale": "2",
+      "value": "2500"
+    },
+    "expires_at": 1797246000
+  },
+  "seen_approval_ids": [],
+  "readback_mapping": {
+    "target": "/target",
+    "amount_minor": "/amount/value",
+    "currency": "/amount/unit",
+    "status": "/status",
+    "expected_status": "purchased"
+  }
+}

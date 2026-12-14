@@ -1,0 +1,11 @@
+{
+  "execution_ref": "execution-second",
+  "amount": {
+    "unit": "USD",
+    "scale": "2",
+    "value": "3000"
+  },
+  "target": "test-account-25",
+  "status": "refunded",
+  "synthetic": true
+}

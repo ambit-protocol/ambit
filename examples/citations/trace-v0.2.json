@@ -1,0 +1,48 @@
+{
+  "eat_profile": "tag:agentrust-io.com,2026:trace-v0.2",
+  "iat": 1797246982,
+  "subject": "did:web:runner.invalid",
+  "model": {
+    "provider": "test",
+    "model_id": "local"
+  },
+  "runtime": {
+    "platform": "software-only",
+    "measurement": "sha256:099d06cb503b3c63a92b9cf5556d56d5a89729ea29166df9a061c02afcf3ed6e"
+  },
+  "policy": {
+    "bundle_hash": "sha256:48a7cea3db9b9bf087e58bdff6e7a4260a0227b90ba0fceb97060a3c76e004e1",
+    "enforcement_mode": "enforce"
+  },
+  "data_class": "confidential",
+  "tool_transcript": {
+    "hash": "sha256:8d71b33debee38d275d4968a7a21830a8d55c4a6e5f67b6b93d12fa416d8673a",
+    "call_count": 1
+  },
+  "build_provenance": {
+    "slsa_level": 0,
+    "digest": "sha256:6105d6cc76af400325e94d588ce511be5bfdbb73b437dc51eca43917d7a43e3d"
+  },
+  "appraisal": {
+    "status": "none",
+    "verifier": "https://example.invalid/v",
+    "timestamp": 1797246982
+  },
+  "cnf": {
+    "jwk": {
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "I5lRk9g50ArpojVQYMfm1cjc_r59V3JSgnrqILutsDc"
+    }
+  },
+  "transparency": "https://example.invalid/log",
+  "references": [
+    {
+      "rel": "ambit-receipt-v1",
+      "id": "refund-001",
+      "resolver": "test-resolver",
+      "digest": "sha256:74ab31a64d9b1f5f6981f1466a9cd9dd542fb0b72c1fee3cc9047127c09c978d"
+    }
+  ],
+  "signature": "pXgVwlp_40x2hzpGJZLvmO2Bwq5TwErnOmXFBehSLbvF941liYAy21KdbvHqc0553T_NEvDHSYgfXZvrPhXyDA"
+}

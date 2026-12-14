@@ -1,0 +1,19 @@
+{
+  "from": 1797238800,
+  "through": 1797242500,
+  "complete": true,
+  "postings": [
+    {
+      "case_key": "case-X",
+      "grant_id": "delegation:synthetic-payments",
+      "action_id": "action-first",
+      "posting_id": "post-1",
+      "at": 1797242401,
+      "amount": {
+        "unit": "USD",
+        "scale": "2",
+        "value": "3000"
+      }
+    }
+  ]
+}

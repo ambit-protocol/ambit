@@ -1,0 +1,9 @@
+{
+  "target": "test-account-25",
+  "amount": {
+    "unit": "CAD",
+    "scale": "2",
+    "value": "2500"
+  },
+  "status": "refunded"
+}

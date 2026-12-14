@@ -1,0 +1,22 @@
+{
+  "authorization_details": [
+    {
+      "type": "https://receiver.example/authorization-details/synthetic-refund/v1",
+      "operation": "refund",
+      "account": "test-account-25",
+      "currency": "USD",
+      "amount_minor": 2500,
+      "valid_from": 1797238800,
+      "expires_at": 1797244200
+    },
+    {
+      "type": "https://receiver.example/authorization-details/synthetic-refund/v1",
+      "operation": "refund",
+      "account": "test-account-25",
+      "currency": "USD",
+      "amount_minor": 2500,
+      "valid_from": 1797238800,
+      "expires_at": 1797244200
+    }
+  ]
+}

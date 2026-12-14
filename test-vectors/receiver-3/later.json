@@ -1,0 +1,51 @@
+{
+  "policy": "archive-v1",
+  "evaluated_at": 1797247000,
+  "complete_through": 1797247000,
+  "hops": [
+    {
+      "id": "grant-root",
+      "source": "status-archive",
+      "valid_from": 1797238800,
+      "expires_at": 1797246000,
+      "revocations": []
+    },
+    {
+      "id": "grant-middle",
+      "source": "status-archive",
+      "valid_from": 1797238800,
+      "expires_at": 1797246000,
+      "revocations": []
+    },
+    {
+      "id": "delegation:synthetic-payments",
+      "source": "status-archive",
+      "valid_from": 1797238800,
+      "expires_at": 1797246000,
+      "revocations": []
+    }
+  ],
+  "keys": [
+    {
+      "id": "503b348455a42a3e2d763b238c2e079b9abdd93fcdcc368c4e2d860dec8ff4f5",
+      "source": "status-archive",
+      "valid_from": 1797238800,
+      "expires_at": 1797246000,
+      "revocations": []
+    },
+    {
+      "id": "f54c1333143d2eb445efe1a577137467f6da2e333e2396f141f7cb8cbaaffc11",
+      "source": "status-archive",
+      "valid_from": 1797238800,
+      "expires_at": 1797246000,
+      "revocations": [
+        {
+          "effective_at": 1797242455,
+          "known_at": 1797246500,
+          "source": "compromise-notice",
+          "time_evidence": "independent"
+        }
+      ]
+    }
+  ]
+}

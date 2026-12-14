@@ -1,0 +1,17 @@
+[
+  {"id":"trace-control","kind":"trace","expected":["ok","ok","ok"],"exit":0},
+  {"id":"capsule-control","kind":"capsule","expected":["ok","ok","ok"],"exit":0},
+  {"id":"B19-trace","kind":"trace","set":{"digest":"sha256:0000000000000000000000000000000000000000000000000000000000000000"},"expected":["ok","digest_mismatch","not_checked"],"exit":1},
+  {"id":"B19-capsule","kind":"capsule","set":{"digest":"0000000000000000000000000000000000000000000000000000000000000000"},"expected":["ok","digest_mismatch","not_checked"],"exit":1},
+  {"id":"B15-trace","kind":"trace","append_space":true,"expected":["ok","digest_mismatch","not_checked"],"exit":1},
+  {"id":"B15-capsule","kind":"capsule","append_space":true,"expected":["ok","digest_mismatch","not_checked"],"exit":1},
+  {"id":"trace-swapped-readback","kind":"trace","swap":true,"expected":["ok","ok","digest_mismatch"],"exit":1},
+  {"id":"capsule-swapped-readback","kind":"capsule","swap":true,"expected":["ok","ok","digest_mismatch"],"exit":1},
+  {"id":"unaccepted-declaration","kind":"capsule","no_declaration":true,"expected":["ok","reference_type_unresolved","not_checked"],"exit":0},
+  {"id":"unknown-type","kind":"capsule","set":{"type":"other-v1"},"expected":["ok","reference_type_unresolved","not_checked"],"exit":0},
+  {"id":"unknown-resolver","kind":"trace","set":{"resolver":"other"},"expected":["ok","unresolved","not_checked"],"exit":0},
+  {"id":"missing-id","kind":"trace","set":{"id":""},"expected":["malformed","not_checked","not_checked"],"exit":1},
+  {"id":"bare-trace-digest","kind":"trace","set":{"digest":"74ab31a64d9b1f5f6981f1466a9cd9dd542fb0b72c1fee3cc9047127c09c978d"},"expected":["malformed","not_checked","not_checked"],"exit":1},
+  {"id":"wrong-algorithm","kind":"capsule","set":{"digest_alg":"sha256"},"expected":["malformed","not_checked","not_checked"],"exit":1},
+  {"id":"uppercase-capsule-digest","kind":"capsule","set":{"digest":"74AB31A64D9B1F5F6981F1466A9CD9DD542FB0B72C1FEE3CC9047127C09C978D"},"expected":["malformed","not_checked","not_checked"],"exit":1}
+]

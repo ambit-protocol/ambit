@@ -1,0 +1,9 @@
+{
+  "target": "shop-8",
+  "amount": {
+    "unit": "USD",
+    "scale": "2",
+    "value": "2900"
+  },
+  "status": "purchased"
+}

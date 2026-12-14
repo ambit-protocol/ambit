@@ -1,0 +1,585 @@
+[
+  {
+    "id": "grant-first",
+    "issued": "first",
+    "files": {
+      "budget": {
+        "file": "budget",
+        "set": {
+          "action_id": "action-first"
+        }
+      },
+      "postings": {
+        "file": "empty"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "within_grant"
+    }
+  },
+  {
+    "id": "grant-second",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "postings"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "cumulative_over_grant"
+    }
+  },
+  {
+    "id": "grant-other-case",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget",
+        "set": {
+          "case_key": "case-Y"
+        }
+      },
+      "postings": {
+        "file": "postings"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "within_grant"
+    }
+  },
+  {
+    "id": "grant-other-grant",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "postings",
+        "set": {
+          "postings.0.grant_id": "grant-other"
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "within_grant"
+    }
+  },
+  {
+    "id": "grant-repeated",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "repeated"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "within_grant"
+    }
+  },
+  {
+    "id": "grant-exact",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "postings",
+        "set": {
+          "postings.0.amount.value": "2000"
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "within_grant"
+    }
+  },
+  {
+    "id": "grant-missing",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "history_absent"
+    }
+  },
+  {
+    "id": "grant-short",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "postings",
+        "set": {
+          "from": 1797238801
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "history_incomplete"
+    }
+  },
+  {
+    "id": "grant-partial",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "postings",
+        "set": {
+          "complete": false
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "history_incomplete"
+    }
+  },
+  {
+    "id": "grant-currency",
+    "issued": "second",
+    "files": {
+      "budget": {
+        "file": "budget"
+      },
+      "postings": {
+        "file": "postings",
+        "set": {
+          "postings.0.amount.unit": "CAD"
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "cumulative": "history_incomplete"
+    }
+  },
+  {
+    "id": "status-middle",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "hops.1.revocations": [
+            {
+              "effective_at": 1797242449,
+              "known_at": 1797242449,
+              "source": "grant-registry",
+              "time_evidence": "independent"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "revoked_before_dispatch"
+    }
+  },
+  {
+    "id": "status-after",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "hops.1.revocations": [
+            {
+              "effective_at": 1797242451,
+              "known_at": 1797242451,
+              "source": "grant-registry",
+              "time_evidence": "independent"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "valid_at_dispatch"
+    }
+  },
+  {
+    "id": "status-expired",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "hops.0.expires_at": 1797242450
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "expired_before_dispatch"
+    }
+  },
+  {
+    "id": "status-rotation",
+    "retained": true,
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "keys.0.expires_at": 1797242470
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "valid_at_dispatch"
+    }
+  },
+  {
+    "id": "status-compromise",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status"
+      },
+      "later": {
+        "file": "later"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "valid_at_dispatch",
+      "reevaluation": "key_revoked_before_signing"
+    }
+  },
+  {
+    "id": "status-issuer-clock",
+    "files": {
+      "dispatch": {
+        "file": "dispatch",
+        "set": {
+          "signing.source": "issuer",
+          "signing.time_evidence": "issuer"
+        }
+      },
+      "status": {
+        "file": "status"
+      },
+      "later": {
+        "file": "later"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "status_time_unproven",
+      "reevaluation": "status_time_unproven"
+    }
+  },
+  {
+    "id": "status-no-time",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "hops.1.revocations": [
+            {
+              "effective_at": 1797242449,
+              "known_at": 1797242449,
+              "source": "grant-registry"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "status_time_unproven"
+    }
+  },
+  {
+    "id": "status-stale",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "complete_through": 1797242499
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "status_unavailable"
+    }
+  },
+  {
+    "id": "status-missing-hop",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      },
+      "status": {
+        "file": "status",
+        "set": {
+          "hops": [
+            {
+              "id": "grant-root",
+              "source": "status-archive",
+              "valid_from": 1797238800,
+              "expires_at": 1797246000,
+              "revocations": []
+            },
+            {
+              "id": "delegation:synthetic-payments",
+              "source": "status-archive",
+              "valid_from": 1797238800,
+              "expires_at": 1797246000,
+              "revocations": []
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "status_unavailable"
+    }
+  },
+  {
+    "id": "status-missing",
+    "files": {
+      "dispatch": {
+        "file": "dispatch"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "status": "status_unavailable"
+    }
+  },
+  {
+    "id": "sequence-included",
+    "files": {
+      "range": {
+        "file": "range"
+      },
+      "checkpoint": {
+        "file": "checkpoint"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "included"
+    }
+  },
+  {
+    "id": "sequence-middle",
+    "files": {
+      "range": {
+        "file": "range",
+        "set": {
+          "presented": [
+            "facccb76b7a5fa1a5b915e8b4dc8e26f09650dd0ea14f6baf30467ef793e6d5d",
+            "3951d98d01ed51f80b6ab18af8e77750075028fae293cc4d4e984046555653b2"
+          ]
+        }
+      },
+      "checkpoint": {
+        "file": "checkpoint"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "gap_detected"
+    }
+  },
+  {
+    "id": "sequence-tail",
+    "files": {
+      "range": {
+        "file": "range",
+        "set": {
+          "presented": [
+            "facccb76b7a5fa1a5b915e8b4dc8e26f09650dd0ea14f6baf30467ef793e6d5d",
+            "576fcca14d81763271790e56739dce7bc082789d5ae3b7235e0f7e48ad36beec"
+          ]
+        }
+      },
+      "checkpoint": {
+        "file": "checkpoint"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "gap_detected"
+    }
+  },
+  {
+    "id": "sequence-swapped",
+    "files": {
+      "range": {
+        "file": "range",
+        "set": {
+          "presented": [
+            "576fcca14d81763271790e56739dce7bc082789d5ae3b7235e0f7e48ad36beec",
+            "facccb76b7a5fa1a5b915e8b4dc8e26f09650dd0ea14f6baf30467ef793e6d5d",
+            "3951d98d01ed51f80b6ab18af8e77750075028fae293cc4d4e984046555653b2"
+          ]
+        }
+      },
+      "checkpoint": {
+        "file": "checkpoint"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "reordered"
+    }
+  },
+  {
+    "id": "sequence-wrong-witness",
+    "files": {
+      "range": {
+        "file": "range",
+        "set": {
+          "witness_key": "9475c6cf0eda34057528d8694781ecc92ad639d7e2bd27761ed3ef74924beb07"
+        }
+      },
+      "checkpoint": {
+        "file": "checkpoint"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "checkpoint_untrusted"
+    }
+  },
+  {
+    "id": "sequence-absent",
+    "files": {
+      "range": {
+        "file": "range"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "no_checkpoint"
+    }
+  },
+  {
+    "id": "sequence-altered",
+    "files": {
+      "range": {
+        "file": "range"
+      },
+      "checkpoint": {
+        "file": "checkpoint",
+        "set": {
+          "body_digests": [
+            "facccb76b7a5fa1a5b915e8b4dc8e26f09650dd0ea14f6baf30467ef793e6d5d",
+            "3951d98d01ed51f80b6ab18af8e77750075028fae293cc4d4e984046555653b2",
+            "576fcca14d81763271790e56739dce7bc082789d5ae3b7235e0f7e48ad36beec"
+          ]
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "checkpoint_untrusted"
+    }
+  },
+  {
+    "id": "sequence-outside",
+    "files": {
+      "range": {
+        "file": "range",
+        "set": {
+          "first_seq": 3,
+          "presented": [
+            "3951d98d01ed51f80b6ab18af8e77750075028fae293cc4d4e984046555653b2"
+          ]
+        }
+      },
+      "checkpoint": {
+        "file": "checkpoint"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "sequence": "gap_detected"
+    }
+  },
+  {
+    "id": "trace-anchor-included",
+    "kind": "trace",
+    "receiver": "cited",
+    "files": {
+      "anchor": {
+        "file": "anchor"
+      },
+      "proof": {
+        "file": "proof"
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "trace_inclusion": "included"
+    }
+  },
+  {
+    "id": "trace-anchor-wrong-index",
+    "kind": "trace",
+    "receiver": "cited",
+    "files": {
+      "anchor": {
+        "file": "anchor"
+      },
+      "proof": {
+        "file": "proof",
+        "set": {
+          "leaf_index": 0
+        }
+      }
+    },
+    "expected": {
+      "authorization": "ok",
+      "trace_inclusion": "checkpoint_untrusted"
+    }
+  }
+]

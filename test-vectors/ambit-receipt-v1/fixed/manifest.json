@@ -1,0 +1,349 @@
+{
+  "profile": "ambit-receipt-v1",
+  "cases": [
+    {
+      "id": "valid-ed25519",
+      "receipt": "valid-ed25519.json",
+      "expected": "ok",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "valid-ml-dsa-65",
+      "receipt": "valid-ml-dsa-65.json",
+      "expected": "ok",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "valid-hybrid",
+      "receipt": "valid-hybrid.json",
+      "expected": "ok",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      },
+      "require_hybrid": true
+    },
+    {
+      "id": "changed-target",
+      "receipt": "changed-target.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "changed-amount",
+      "receipt": "changed-amount.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "changed-action-id",
+      "receipt": "changed-action-id.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "changed-decision",
+      "receipt": "changed-decision.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "changed-approval-status",
+      "receipt": "changed-approval-status.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "changed-tool-path",
+      "receipt": "changed-tool-path.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "changed-approver",
+      "receipt": "changed-approver.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "semantic-digest-mismatch",
+      "receipt": "semantic-digest-mismatch.json",
+      "expected": "digest_mismatch",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "evidence-digest-mismatch",
+      "receipt": "evidence-digest-mismatch.json",
+      "expected": "digest_mismatch",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "wrong-readback.json"
+      }
+    },
+    {
+      "id": "missing-evidence",
+      "receipt": "missing-evidence.json",
+      "expected": "missing_evidence",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {}
+    },
+    {
+      "id": "unknown-outcome",
+      "receipt": "unknown-outcome.json",
+      "expected": "unknown_outcome",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {}
+    },
+    {
+      "id": "missing-outcome",
+      "receipt": "missing-outcome.json",
+      "expected": "invalid_receipt",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "missing-trust",
+      "receipt": "missing-trust.json",
+      "expected": "untrusted_issuer",
+      "format": "ambit-receipt-v1",
+      "trust": null,
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "untrusted-issuer",
+      "receipt": "untrusted-issuer.json",
+      "expected": "untrusted_issuer",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "untrusted-tool-path",
+      "receipt": "untrusted-tool-path.json",
+      "expected": "untrusted_issuer",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "untrusted-synthetic-scope",
+      "receipt": "untrusted-synthetic-scope.json",
+      "expected": "untrusted_issuer",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "untrusted-mixed-pair",
+      "receipt": "untrusted-mixed-pair.json",
+      "expected": "untrusted_issuer",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "invalid-signature-ed25519",
+      "receipt": "invalid-signature-ed25519.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "invalid-signature-ml-dsa-65",
+      "receipt": "invalid-signature-ml-dsa-65.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "missing-hybrid-signature",
+      "receipt": "missing-hybrid-signature.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "extra-signature",
+      "receipt": "extra-signature.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "duplicate-signature",
+      "receipt": "duplicate-signature.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "reordered-signatures",
+      "receipt": "reordered-signatures.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "hybrid-required",
+      "receipt": "hybrid-required.json",
+      "expected": "invalid_signature",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      },
+      "require_hybrid": true
+    },
+    {
+      "id": "noncanonical-payload",
+      "receipt": "noncanonical-payload.json",
+      "expected": "invalid_receipt",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "duplicate-envelope-member",
+      "receipt": "duplicate-envelope-member.json",
+      "expected": "invalid_receipt",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    },
+    {
+      "id": "legacy-file",
+      "receipt": "legacy-file.json",
+      "expected": "ok",
+      "format": "file-sha256",
+      "reference_sha256": "d696e03dc6c639dd666284a091e417e6dd870b39c33a63dd3ab93ccfbfa636ea"
+    },
+    {
+      "id": "legacy-file-digest-mismatch",
+      "receipt": "legacy-file-digest-mismatch.json",
+      "expected": "digest_mismatch",
+      "format": "file-sha256",
+      "reference_sha256": "d696e03dc6c639dd666284a091e417e6dd870b39c33a63dd3ab93ccfbfa636ea"
+    },
+    {
+      "id": "legacy-file-missing-digest",
+      "receipt": "legacy-file-missing-digest.json",
+      "expected": "missing_evidence",
+      "format": "file-sha256"
+    },
+    {
+      "id": "legacy-file-hybrid-required",
+      "receipt": "legacy-file-hybrid-required.json",
+      "expected": "invalid_signature",
+      "format": "file-sha256",
+      "reference_sha256": "d696e03dc6c639dd666284a091e417e6dd870b39c33a63dd3ab93ccfbfa636ea",
+      "require_hybrid": true
+    },
+    {
+      "id": "legacy-cava",
+      "receipt": "legacy-cava.json",
+      "expected": "ok",
+      "format": "cava.receipt.v1"
+    },
+    {
+      "id": "legacy-cava-changed-target",
+      "receipt": "legacy-cava-changed-target.json",
+      "expected": "digest_mismatch",
+      "format": "cava.receipt.v1"
+    },
+    {
+      "id": "legacy-cava-missing-hash",
+      "receipt": "legacy-cava-missing-hash.json",
+      "expected": "missing_evidence",
+      "format": "cava.receipt.v1"
+    },
+    {
+      "id": "legacy-cava-as-ambit",
+      "receipt": "legacy-cava-as-ambit.json",
+      "expected": "invalid_receipt",
+      "format": "ambit-receipt-v1",
+      "trust": "trust.json",
+      "evidence": {
+        "evidence:synthetic-refund-readback": "refund-readback.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "source": "https://www.rfc-editor.org/rfc/rfc9396.html#section-9",
+  "version": "receiver-example-1",
+  "type": "https://receiver.example/authorization-details/synthetic-refund/v1",
+  "operation": "refund",
+  "tool_path": "payments.refund",
+  "currency_scale": { "USD": "2", "CAD": "2" },
+  "fields": {
+    "operation": "action.semantics.operation",
+    "account": "action.semantics.target",
+    "currency": "action.semantics.amount.unit",
+    "amount_minor": "action.semantics.amount.value",
+    "valid_from": "inclusive Unix seconds",
+    "expires_at": "exclusive Unix seconds"
+  }
+}

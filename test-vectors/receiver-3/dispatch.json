@@ -1,0 +1,19 @@
+{
+  "envelope_sha256": "576fcca14d81763271790e56739dce7bc082789d5ae3b7235e0f7e48ad36beec",
+  "hop_ids": [
+    "grant-root",
+    "grant-middle",
+    "delegation:synthetic-payments"
+  ],
+  "approved_at": 1797242400,
+  "dispatch": {
+    "at": 1797242450,
+    "source": "receiver-clock",
+    "time_evidence": "independent"
+  },
+  "signing": {
+    "at": 1797242460,
+    "source": "receiver-clock",
+    "time_evidence": "independent"
+  }
+}

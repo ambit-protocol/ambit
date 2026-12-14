@@ -1,0 +1,11 @@
+{
+  "target": "test-account-25",
+  "amount": {
+    "unit": "USD",
+    "scale": "2",
+    "value": "2500"
+  },
+  "status": "refunded",
+  "source": "issuer-simulator",
+  "confirmation": "local-55"
+}

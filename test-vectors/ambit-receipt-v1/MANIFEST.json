@@ -1,0 +1,303 @@
+{
+  "profile": "ambit-receipt-v1",
+  "revision": "r1",
+  "sha256sums": "81c5cba5b0ba0aecd07dab17b2e007b09a72360cf280682177b4de4071ce18bd",
+  "cases": [
+    {
+      "id": "valid-ed25519",
+      "file": "fixed/valid-ed25519.json",
+      "sha256": "0118c7443da5bb250244915a875a5fd1a182317d7274768749df41e530bdbdcd",
+      "format": "ambit-receipt-v1",
+      "expected": "ok",
+      "exit_code": 0
+    },
+    {
+      "id": "valid-ml-dsa-65",
+      "file": "fixed/valid-ml-dsa-65.json",
+      "sha256": "110b67379e9ac04120b8b99fff76f3b7ab871bbfbf83716ca5b5cf4f5462cbfb",
+      "format": "ambit-receipt-v1",
+      "expected": "ok",
+      "exit_code": 0
+    },
+    {
+      "id": "valid-hybrid",
+      "file": "fixed/valid-hybrid.json",
+      "sha256": "74ab31a64d9b1f5f6981f1466a9cd9dd542fb0b72c1fee3cc9047127c09c978d",
+      "format": "ambit-receipt-v1",
+      "expected": "ok",
+      "exit_code": 0
+    },
+    {
+      "id": "changed-target",
+      "file": "fixed/changed-target.json",
+      "sha256": "0c5df4fd5f26425ae3fc9d992ae22060c7a2757d4b1372dddcf5875c64ed017f",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "changed-amount",
+      "file": "fixed/changed-amount.json",
+      "sha256": "6dadea8fc35808da9d9638384c937178452a41357f3d37dbe900021dcd318a25",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "changed-action-id",
+      "file": "fixed/changed-action-id.json",
+      "sha256": "2f8ee60ff47b244be050f25c8a1033b4fe4757c0f685a51ee0ca4567fbe4b16c",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "changed-decision",
+      "file": "fixed/changed-decision.json",
+      "sha256": "af2e3b3de94aaab50d38c604824be0c37458404c4dc44aed01578357d717b562",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "changed-approval-status",
+      "file": "fixed/changed-approval-status.json",
+      "sha256": "fbc2da1ee201199a6e8448180c1f8ce81bd9f4a8d94ab38ac7aec654fc453d56",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "changed-tool-path",
+      "file": "fixed/changed-tool-path.json",
+      "sha256": "5d25148eef844ea56d212c451b1509e48e482a50cc21bc29ccb3169a91ff9823",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "changed-approver",
+      "file": "fixed/changed-approver.json",
+      "sha256": "d98b4b0dcc4a8ebbadbff9484df1416534bc3be425029b216a6a1627b23a88cf",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "semantic-digest-mismatch",
+      "file": "fixed/semantic-digest-mismatch.json",
+      "sha256": "d4f030d052b32adb942328ea78fb3104fdc4d41864056345db7d17c5208576b5",
+      "format": "ambit-receipt-v1",
+      "expected": "digest_mismatch",
+      "exit_code": 3
+    },
+    {
+      "id": "evidence-digest-mismatch",
+      "file": "fixed/evidence-digest-mismatch.json",
+      "sha256": "74ab31a64d9b1f5f6981f1466a9cd9dd542fb0b72c1fee3cc9047127c09c978d",
+      "format": "ambit-receipt-v1",
+      "expected": "digest_mismatch",
+      "exit_code": 3
+    },
+    {
+      "id": "missing-evidence",
+      "file": "fixed/missing-evidence.json",
+      "sha256": "74ab31a64d9b1f5f6981f1466a9cd9dd542fb0b72c1fee3cc9047127c09c978d",
+      "format": "ambit-receipt-v1",
+      "expected": "missing_evidence",
+      "exit_code": 5
+    },
+    {
+      "id": "unknown-outcome",
+      "file": "fixed/unknown-outcome.json",
+      "sha256": "603e555208e8b095e3aef6556ef35391debd72e3de84a39144d2ef0235ab3272",
+      "format": "ambit-receipt-v1",
+      "expected": "unknown_outcome",
+      "exit_code": 6
+    },
+    {
+      "id": "missing-outcome",
+      "file": "fixed/missing-outcome.json",
+      "sha256": "c3936c3c603ad4c7bbdd7633311589e874d8f74caa11d5e6173d2c0dd87517c9",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_receipt",
+      "exit_code": 2
+    },
+    {
+      "id": "missing-trust",
+      "file": "fixed/missing-trust.json",
+      "sha256": "74ab31a64d9b1f5f6981f1466a9cd9dd542fb0b72c1fee3cc9047127c09c978d",
+      "format": "ambit-receipt-v1",
+      "expected": "untrusted_issuer",
+      "exit_code": 4
+    },
+    {
+      "id": "untrusted-issuer",
+      "file": "fixed/untrusted-issuer.json",
+      "sha256": "ae50514c382872d735a939789c15c984f37b3e67939aa0ef35fdeb54f3a6bba9",
+      "format": "ambit-receipt-v1",
+      "expected": "untrusted_issuer",
+      "exit_code": 4
+    },
+    {
+      "id": "untrusted-tool-path",
+      "file": "fixed/untrusted-tool-path.json",
+      "sha256": "1359f5b9ca91aaca646c636821596d61b6bda34be40a2b5f2a592333f7c2f7c8",
+      "format": "ambit-receipt-v1",
+      "expected": "untrusted_issuer",
+      "exit_code": 4
+    },
+    {
+      "id": "untrusted-synthetic-scope",
+      "file": "fixed/untrusted-synthetic-scope.json",
+      "sha256": "ef3c786e695e579b6619ecc606d5a09a683663c88d7d0382ebfd497b1e81fc4e",
+      "format": "ambit-receipt-v1",
+      "expected": "untrusted_issuer",
+      "exit_code": 4
+    },
+    {
+      "id": "untrusted-mixed-pair",
+      "file": "fixed/untrusted-mixed-pair.json",
+      "sha256": "3af573760591ff852f4193f44e72460bec4fd1a14dee5bde27da190cdba02d59",
+      "format": "ambit-receipt-v1",
+      "expected": "untrusted_issuer",
+      "exit_code": 4
+    },
+    {
+      "id": "invalid-signature-ed25519",
+      "file": "fixed/invalid-signature-ed25519.json",
+      "sha256": "604818010d0fd54ee220e11f9b5c1b88b912fa3428ca67b03df5e614387b0eda",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "invalid-signature-ml-dsa-65",
+      "file": "fixed/invalid-signature-ml-dsa-65.json",
+      "sha256": "2f703e1f975e29b04939111970d68b58c7a16d2ab929dde8b09a53082ca1b276",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "missing-hybrid-signature",
+      "file": "fixed/missing-hybrid-signature.json",
+      "sha256": "1c48502f1b0ac634627f0ff3846cb70a444dbb84982d1f44597df54c1d5dcef9",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "extra-signature",
+      "file": "fixed/extra-signature.json",
+      "sha256": "010704ab5ab0632bcee1a1903714cd356cf500e9736f8f049de8eab3c62f372b",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "duplicate-signature",
+      "file": "fixed/duplicate-signature.json",
+      "sha256": "0a8b0bc2488f33975d168edad865919d0b0dda6b721b4cebfc5d2b61abe5ea45",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "reordered-signatures",
+      "file": "fixed/reordered-signatures.json",
+      "sha256": "cc81fdf25676e0a1437aa7fa029ab213f737ebd1c8e530ed8b9347ca370f64b4",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "hybrid-required",
+      "file": "fixed/hybrid-required.json",
+      "sha256": "0118c7443da5bb250244915a875a5fd1a182317d7274768749df41e530bdbdcd",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "noncanonical-payload",
+      "file": "fixed/noncanonical-payload.json",
+      "sha256": "d498a3a1da1f8c14dad21659f474cf7c75e1df92ec2f717e248a4fca6479cc51",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_receipt",
+      "exit_code": 2
+    },
+    {
+      "id": "duplicate-envelope-member",
+      "file": "fixed/duplicate-envelope-member.json",
+      "sha256": "4e782fc5c270dfe161125c35ea991eee476f8c521863d39ae2e43433cb59916c",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_receipt",
+      "exit_code": 2
+    },
+    {
+      "id": "legacy-file",
+      "file": "fixed/legacy-file.json",
+      "sha256": "d696e03dc6c639dd666284a091e417e6dd870b39c33a63dd3ab93ccfbfa636ea",
+      "format": "file-sha256",
+      "expected": "ok",
+      "exit_code": 0
+    },
+    {
+      "id": "legacy-file-digest-mismatch",
+      "file": "fixed/legacy-file-digest-mismatch.json",
+      "sha256": "6292b96beb2e8db7187b96f40155ab211b5fc64f3003e2324deab914899c82b1",
+      "format": "file-sha256",
+      "expected": "digest_mismatch",
+      "exit_code": 3
+    },
+    {
+      "id": "legacy-file-missing-digest",
+      "file": "fixed/legacy-file-missing-digest.json",
+      "sha256": "d696e03dc6c639dd666284a091e417e6dd870b39c33a63dd3ab93ccfbfa636ea",
+      "format": "file-sha256",
+      "expected": "missing_evidence",
+      "exit_code": 5
+    },
+    {
+      "id": "legacy-file-hybrid-required",
+      "file": "fixed/legacy-file-hybrid-required.json",
+      "sha256": "d696e03dc6c639dd666284a091e417e6dd870b39c33a63dd3ab93ccfbfa636ea",
+      "format": "file-sha256",
+      "expected": "invalid_signature",
+      "exit_code": 1
+    },
+    {
+      "id": "legacy-cava",
+      "file": "fixed/legacy-cava.json",
+      "sha256": "0f09d5023a061e87e25f0086dff54c7e574355c82000dd728459fea98e8b0c35",
+      "format": "cava.receipt.v1",
+      "expected": "ok",
+      "exit_code": 0
+    },
+    {
+      "id": "legacy-cava-changed-target",
+      "file": "fixed/legacy-cava-changed-target.json",
+      "sha256": "348e91fbb580b5263820974155422a417c759d375370ee1fe23dcc18da2318fc",
+      "format": "cava.receipt.v1",
+      "expected": "digest_mismatch",
+      "exit_code": 3
+    },
+    {
+      "id": "legacy-cava-missing-hash",
+      "file": "fixed/legacy-cava-missing-hash.json",
+      "sha256": "2bfae26ae4fb152fbfe3723327651737f6e2f95f652ad621a528bb85e4314086",
+      "format": "cava.receipt.v1",
+      "expected": "missing_evidence",
+      "exit_code": 5
+    },
+    {
+      "id": "legacy-cava-as-ambit",
+      "file": "fixed/legacy-cava-as-ambit.json",
+      "sha256": "0f09d5023a061e87e25f0086dff54c7e574355c82000dd728459fea98e8b0c35",
+      "format": "ambit-receipt-v1",
+      "expected": "invalid_receipt",
+      "exit_code": 2
+    }
+  ]
+}

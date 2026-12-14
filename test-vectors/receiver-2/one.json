@@ -1,0 +1,18 @@
+{
+  "operation_id": "refund-47",
+  "from": 1797242000,
+  "through": 1797242400,
+  "complete": true,
+  "postings": [
+    {
+      "attempt_id": "try-1",
+      "posting_id": "post-9",
+      "at": 1797242100
+    },
+    {
+      "attempt_id": "try-2",
+      "posting_id": "post-9",
+      "at": 1797242120
+    }
+  ]
+}

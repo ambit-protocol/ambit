@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ambit expectation v1 receiver input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "evaluated_at", "action", "approval", "delegation"],
+  "properties": {
+    "profile": { "const": "ambit-expectation-v1" },
+    "evaluated_at": { "$ref": "#/$defs/time" },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "tool_path", "semantics"],
+      "properties": {
+        "id": { "$ref": "#/$defs/ref" },
+        "tool_path": { "$ref": "#/$defs/ref" },
+        "semantics": {
+          "type": "object",
+          "required": ["operation", "target", "amount"],
+          "properties": {
+            "operation": { "$ref": "#/$defs/ref" },
+            "target": { "$ref": "#/$defs/ref" },
+            "amount": { "$ref": "#/$defs/money" }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "decision", "approver", "delegation_ref", "action_id", "semantic_fingerprint"],
+      "properties": {
+        "id": { "$ref": "#/$defs/ref" },
+        "decision": { "enum": ["approve", "deny"] },
+        "approver": { "$ref": "#/$defs/ref" },
+        "delegation_ref": { "$ref": "#/$defs/ref" },
+        "action_id": { "$ref": "#/$defs/ref" },
+        "semantic_fingerprint": { "type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64 }
+      }
+    },
+    "delegation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "approver", "tool_path", "operation", "target", "limit", "expires_at"],
+      "properties": {
+        "id": { "$ref": "#/$defs/ref" },
+        "approver": { "$ref": "#/$defs/ref" },
+        "tool_path": { "$ref": "#/$defs/ref" },
+        "operation": { "$ref": "#/$defs/ref" },
+        "target": { "$ref": "#/$defs/ref" },
+        "limit": { "$ref": "#/$defs/money" },
+        "expires_at": { "$ref": "#/$defs/time" }
+      }
+    },
+    "readback_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "amount_minor", "currency", "status", "expected_status"],
+      "properties": {
+        "target": { "$ref": "#/$defs/pointer" },
+        "amount_minor": { "$ref": "#/$defs/pointer" },
+        "currency": { "$ref": "#/$defs/pointer" },
+        "status": { "$ref": "#/$defs/pointer" },
+        "expected_status": { "$ref": "#/$defs/ref" }
+      }
+    },
+    "seen_approval_ids": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/ref" } }
+  },
+  "$defs": {
+    "pointer": { "type": "string", "pattern": "^/(?:[^~]|~[01])*$" },
+    "ref": { "type": "string", "minLength": 1 },
+    "time": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "scale", "value"],
+      "properties": {
+        "unit": { "type": "string", "pattern": "^[A-Z]{3}$", "maxLength": 3 },
+        "scale": { "type": "string", "pattern": "^(0|[1-9][0-9]?)$" },
+        "value": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,37})$" }
+      }
+    }
+  }
+}

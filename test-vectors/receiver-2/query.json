@@ -1,0 +1,11 @@
+{
+  "action_id": "act_refund_001",
+  "approval_id": "approval:synthetic-refund-001",
+  "operation_id": "refund-47",
+  "attempt_ids": [
+    "try-1",
+    "try-2"
+  ],
+  "from": 1797242000,
+  "through": 1797242400
+}

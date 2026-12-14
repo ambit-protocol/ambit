@@ -1,0 +1,15 @@
+{
+  "name": "ambit",
+  "version": "0.0.0-draft.0",
+  "private": true,
+  "description": "Offline verifier for tamper-evident action receipts on connected tool paths",
+  "license": "(Apache-2.0 AND MIT)",
+  "type": "module",
+  "bin": "./cli.mjs",
+  "engines": { "node": ">=24.6.0" },
+  "dependencies": {},
+  "scripts": {
+    "vectors": "node test-vectors/ambit-receipt-v1/check.mjs",
+    "test": "node test-vectors/ambit-receipt-v1/check.mjs && node --test test/verify.test.mjs test/receiver.test.mjs test/cases.test.mjs test/receiver-3.test.mjs"
+  }
+}

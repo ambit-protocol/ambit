@@ -1,0 +1,9 @@
+{
+  "target": "test-account-25",
+  "amount": {
+    "unit": "USD",
+    "scale": "2",
+    "value": "2499"
+  },
+  "status": "refunded"
+}

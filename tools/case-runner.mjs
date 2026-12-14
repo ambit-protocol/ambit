@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { sha256 } from '../src/protocol.mjs';
 import { AMBIT_FORMAT, CAVA_FORMAT, parseReceiptJson, verifyAmbitReceipt, verifyCavaDigest } from '../src/verify.mjs';
 import { inspectExpectation } from '../src/expectation.mjs';
-import { resolveCitation } from './cite-check.mjs';
+import { inspectCitations, resolveCitation } from './cite-check.mjs';
 import { describe } from './reasons.mjs';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url));
@@ -21,6 +21,7 @@ const catalog = {
   c1: json(c1 + 'cases.json'),
   r2: json(cases + 'cases.json'),
   r3: json(extended + 'cases.json'),
+  c2: json('test-vectors/citations-2/cases.json'),
 };
 
 export const ids = Object.values(catalog).flat().map(c => c.id);
@@ -64,6 +65,16 @@ function citation(c, inputs) {
 }
 
 function check(suite, c, inputs) {
+  if (suite === 'c2') {
+    for (const [key, path] of Object.entries(c.files)) inputs[key] = read(path);
+    if (c.append_space) inputs.child = Buffer.concat([inputs.child, Buffer.of(32)]);
+    const parents = c.parents.map(({ type, file, result }, i) => {
+      const bytes = inputs['parent_' + i] = read(file);
+      const resultBytes = result ? inputs['result_' + i] = read(result) : undefined;
+      return { type, bytes, resultBytes };
+    });
+    return inspectCitations(parents, inputs);
+  }
   const ref = c.kind ? citation(c, inputs) : {};
   if (c.kind && ref.resolution !== 'ok') return { ...ref, receipt: 'not_checked' };
   const useFixed = c.kind || c.fixed || suite === 'r1';
@@ -127,7 +138,7 @@ export function evaluateCase(id) {
 
 export function runCase(id) {
   const { suite, c, inputs, result } = evaluateCase(id);
-  const format = c.kind ?? c.format ?? AMBIT_FORMAT;
+  const format = c.parents && !inputs.child ? c.parents[0].type : c.kind ?? c.format ?? AMBIT_FORMAT;
   const revision = { trace: 'TRACE v0.2', capsule: 'Capsule -07' }[format] ?? 'r1';
   const checks = describe(result, format);
   const record = {
@@ -138,6 +149,10 @@ export function runCase(id) {
     input_sha256: Object.fromEntries(Object.entries(inputs).map(([k, bytes]) => [k, sha256(bytes)])),
     applicable_checks: Object.keys(checks).filter(k => checks[k].applicable), checks,
   };
+  if (result.citations) {
+    record.direction = inputs.child ? 'outward' : 'inward';
+    record.citations = result.citations.map(edge => ({ ...edge, source_pin: index.sources[edge.type] }));
+  }
   if (inputs.receiver) record.evaluated_at = parseReceiptJson(inputs.receiver).evaluated_at;
   if (inputs.query) record.requested_window = parseReceiptJson(inputs.query);
   if (inputs.history) {

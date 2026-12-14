@@ -80,6 +80,8 @@ const result = (code, messages) => finding(code, messages[code], true,
   ['history_absent', 'status_unavailable', 'no_checkpoint', 'unsupported_algorithm', 'unsupported_grant'].includes(code));
 
 export function describe(r, format) {
+  const edge = r.citations?.[0];
+  if (edge) r = { ...r, pointer: edge.pointer, resolution: edge.digest };
   const native = ['trace', 'capsule'].includes(format);
   const legacy = ['file-sha256', 'cava.receipt.v1'].includes(format);
   const checked = r.receipt === 'ok' && !legacy;
@@ -100,6 +102,25 @@ export function describe(r, format) {
     invalid_signature: 'The historical format cannot meet the hybrid signature requirement.',
   });
   else checks.receipt = result(r.receipt, receipt);
+  if (edge && native) {
+    checks.digest = checks.resolution;
+    checks.child = checks.receipt;
+  } else if (edge) {
+    checks.parent = checks.receipt = result(r.receipt, {
+      ...receipt, ok: 'The r1 parent verified and binds the supplied evidence bytes.',
+    });
+    checks.pointer = edge.pointer === 'not_checked' ? skip('No authenticated evidence pointer was available.')
+      : finding(edge.pointer, edge.pointer === 'ok' ? 'The evidence reference matches the selected child type.'
+        : 'The evidence reference does not match the selected child type.');
+    checks.digest = checks.resolution = edge.digest === 'not_checked'
+      ? skip('The receiver could not use this pointer.')
+      : result(edge.digest, {
+        ok: 'The exact child bytes match the evidence digest.',
+        unresolved: 'The receiver supplied no child bytes.',
+        digest_mismatch: 'The supplied child bytes differ from the evidence digest.',
+      });
+    checks.child = finding(edge.child, edge.sentence, true, edge.child === 'child_not_checked');
+  }
 
   const unavailable = legacy ? 'The historical mode supports digest checks only.'
     : r.receipt === 'not_checked' ? 'The child was not checked because the reference did not resolve.'

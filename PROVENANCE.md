@@ -162,3 +162,15 @@ witness receipt. The TRACE example uses the existing c1 parent and an
 offline two-leaf anchor. See the [source pins](profiles/receiver-3.md#source-pins).
 The external implementations were used locally for fixture preparation and
 cross-checks. No external implementation or private key is bundled.
+
+## Citation adapter c2, 2026-12-14
+
+The [c2 cases](test-vectors/citations-2/cases.json) reuse synthetic composition
+inputs from the local AAIF-10 run against the Ambit export at `2e759f1`.
+The retry parent changes the execution reference and was issued again with
+the synthetic Ed25519 key. The receiver view adapts the r2 and r3 histories.
+The [capture helper](test-vectors/citations-2/capture.py) calls external
+implementations at the [pinned revisions](MANIFEST.json) for fixture preparation.
+The [native outputs](test-vectors/citations-2/native/) retain their diagnostics.
+The receiver, tests and new documentation are local draft work. Neither the
+native implementations nor private keys are included.

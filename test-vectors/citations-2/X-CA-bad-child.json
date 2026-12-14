@@ -1,0 +1,37 @@
+{
+  "spec_version": "draft-mih-scitt-agent-action-capsule-05",
+  "format_version": "4",
+  "canonicalization_id": "jcs",
+  "action_id": "act_refund_001",
+  "action_type": "decide",
+  "operator": "test",
+  "developer": "local",
+  "timestamp": "2026-12-14T10:00:00Z",
+  "effect": {
+    "status": "confirmed",
+    "effect_attestation": "gate_executed",
+    "type": "payments.refund",
+    "request_digest": "07380cace11b8b3c70cd8f6041696abedeca8f1b83045fc96e0154fa9990ddf0",
+    "response_digest": "6c5a84404220c0d7292eeb33dbf6940310bf93e7a5be28a77ad76d8d62d16226"
+  },
+  "assurance": {
+    "attestation_mode": "self_attested",
+    "effect_mode": "confirmed",
+    "ledger_mode": "standalone"
+  },
+  "disposition": {
+    "decision": "accept",
+    "approver": "human",
+    "human_disposed": true,
+    "verdict_class": "executed",
+    "authority": "approval:synthetic-refund-001"
+  },
+  "references": [
+    {
+      "type": "ambit-receipt-v1",
+      "digest_alg": "SHA-256",
+      "digest": "604818010d0fd54ee220e11f9b5c1b88b912fa3428ca67b03df5e614387b0eda"
+    }
+  ],
+  "capsule_id": "3c4789a42ae6ad32eafea2d686c7824e22f14c3b698272479fa357daa5ffff5a"
+}

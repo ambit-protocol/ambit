@@ -107,7 +107,7 @@ pairs of r1 and [expectation](profiles/ambit-expectation-v1.md) results.
 The r1 claim above remains independent. Report the suite revision, count,
 implementation, runtime, differences and SHA-256 of the root
 [MANIFEST.json](MANIFEST.json), pinned here to
-`4110e46a8e29e2d31cc2bfb069bcab9f0a11e661bde5423374c5e81391db993c`.
+`51f39f39cb597b6a9515add4993372304c1ab025299c882322b65f91a301eab5`.
 Verify input hashes relative to the project root. Skips fail the claim.
 
 Start each [case](test-vectors/ambit-expectation-v1/cases.json) with a fresh
@@ -133,7 +133,7 @@ The e1 verdict pairs are unchanged. The expectation CLI also emits
 The other 35 supply no mapping. Retain each reason with its result.
 
 Run `node tools/case-runner.mjs --all` or replace `--all` with one case ID.
-The report covers r1, e1, c1, the [30 r2 cases](test-vectors/receiver-2/cases.json) and the [30 r3 cases](test-vectors/receiver-3/cases.json).
+The report covers r1, e1, c1, the [30 r2 cases](test-vectors/receiver-2/cases.json), the [30 r3 cases](test-vectors/receiver-3/cases.json) and the [17 c2 cases](test-vectors/citations-2/cases.json).
 Use the fixed CLI suite for the r1 conformance claim. The case runner adds
 context and does not test process exit codes. Unknown IDs and invocation errors
 return 2. Report production returns 0 even for negative findings.
@@ -212,3 +212,136 @@ report absence. Exit 0 also requires e1 success and any r2 query success.
 Exit 1 reports an unmet check and 2 indicates invocation or file errors.
 The [examples](test-vectors/receiver-3/README.md) show direct commands.
 The case runner keeps its report-production exit convention.
+
+## Citation adapter c2
+
+This optional receiver adapter preserves r1 and the c1 entry points. Report
+c2 separately. A complete c2 run matches all 17 [cases](test-vectors/citations-2/cases.json),
+including the per-edge CLI exits and any accounting fields. Verify the root
+manifest and its input hashes. Record runtime, implementation, counts and
+differences. A skipped check required by the vectors fails the run. An expected
+`child_not_checked` is a tested result. This run makes no native conformance claim.
+
+### Outward check
+
+```text
+node tools/cite-check.mjs outward trace|capsule PARENT TRUST CHILD [RESULT]
+```
+
+Use local receiver-selected files. The programmatic entry point is
+`checkOutward(type, parentBytes, { trustBytes, childBytes, resultBytes })`
+in [cite-check.mjs](tools/cite-check.mjs). Preserve the r1 result in `receipt`.
+Report `pointer`, `digest` and `child` independently. Exit 0 requires
+`child_verified`. Other findings return 1 and usage or file errors return 2.
+
+1. Run r1 with the receiver's trust settings. The signed payload already
+   contains `outcome.evidence.ref` and `sha256`. Leave the envelope unchanged.
+   Resolve only when r1 requests evidence after checking signatures and the
+   action fingerprint. Otherwise pointer and digest are `not_checked`.
+2. Match the opaque ref exactly under the selected local relation below.
+   A mismatch gives `malformed` and leaves the digest unchecked. Do not derive
+   paths, executables, pins or accepted policy from a record.
+3. Hash the complete supplied file as bytes. Do not parse and reserialize it.
+   r1 compares the lower-case SHA-256 with the protected digest. Preserve
+   `digest_mismatch` even if a native verifier accepts the changed file.
+   A valid pointer with unavailable bytes gives `unresolved` in the byte API.
+4. Only after both checks return `ok`, validate the detached result and
+   compare its input digest to the same bytes. The receiver authenticates
+   the report source and checks the verifier build, key policy, context and
+   freshness independently. The report carries no Ambit signature.
+
+| Type | Opaque ref | Exact digest input | Native verifier identifier |
+| --- | --- | --- | --- |
+| `trace` | `evidence:T` | TRACE v0.2 record file | `agentrust_trace.verify_record` |
+| `capsule` | `evidence:C` | Binary producer COSE_Sign1 envelope | `agent_action_capsule.producer_envelope.verify_producer_envelope` |
+
+These are local bindings. For Capsule, the native check also needs the
+independently checked body and expected producer key. A Capsule ID or a body
+hash cannot substitute for the envelope digest.
+
+Example [detached result](test-vectors/citations-2/native/X-AT-bad-child.result.json) follows.
+
+```json
+{
+  "type": "trace",
+  "verifier": "agentrust_trace.verify_record",
+  "sha": "9cf7c2e1463f7f436a975684bcb81691544078f2",
+  "input_sha256": "52b2381a05f0484239358608aab9603090bdf844f0b61ebeb7bbeac118122738",
+  "result": "invalid",
+  "time": 1797257071
+}
+```
+
+Use strict UTF-8 JSON with the r1 parser limits, unique keys, no additional
+fields and minimal safe integer tokens. Supply either `sha` (40 or 64 lower-case
+hex digits) or `version` (a nonblank string). Require the selected type and
+verifier, a 64-character lower-case hex `input_sha256`, `verified` or `invalid`
+and the nonnegative Unix time of verification in seconds. Keep raw diagnostics
+separately. The receipt time, native evaluation clock and capture time may differ.
+
+| Condition, in order | Child code |
+| --- | --- |
+| Pointer or digest failed, report omitted, malformed or wrong verifier | `child_not_checked` with the reason. For omission say “Ambit did not check the child's own signature because the receiver supplied no native result.” |
+| Well-formed report for a different digest, regardless of its verdict | `child_result_unbound` |
+| Matching native rejection | `child_invalid` |
+| Matching native acceptance | `child_verified` |
+
+### Replay and shared children
+
+For each c2 case load `files` and each `parents[].file` and optional
+`parents[].result` relative to the repository root. Append one byte 0x20 to
+`child` for `append_space`. Never pass `expected` to a checker. A `child` file
+selects outward mode. Otherwise apply c1 to each listed parent and the common
+Ambit `envelope`, using the listed trust, readback and any declaration. Inward
+child codes remain r1 codes. Native parent controls are separate.
+
+The runner returns every edge in `citations` in input order. Compare each
+`[pointer, digest, child]` to the corresponding expected triplet. Run the
+citation CLI per edge for `expected.exit`. The top-level check summaries for
+pointer, digest and child describe the first edge. Inspect all entries for
+a shared child. The case runner's exit code still describes report production.
+
+Use `inspectCitations(parents, inputs)` within one receiver trust context.
+Each parent supplies `type`, `bytes` and optional `resultBytes`. Keep one child
+snapshot and retain each parent's hash and findings. For outward accounting
+require verified children and the same issuer, synthetic scope, action
+(including occurrence), authority and decision across parents. Use separate
+views for different actions even when evidence bytes coincide. For inward
+references check the common Ambit envelope once after successful resolution.
+Never copy a positive finding to an unresolved edge.
+
+With `receiver`, run the r2 query and r3 budget once per action. Count
+distinct posting IDs within the requested operation and window. Deduplicate
+prior postings within the case and grant, then add the current action once.
+In `X-shared` and `X-AT-shared` two observations of one posting yield
+`single_effect`. One prior posting of 1,500 observed twice plus the current
+7,300 totals 8,800. The `-two` controls show `duplicate_effect` for two IDs.
+The budget still evaluates the current request once. It does not measure
+actual settlement of those postings.
+
+### Native fixture capture
+
+The [native directory](test-vectors/citations-2/native/) pairs raw diagnostics
+with detached reports. `X-AT-bad-child` raises `InvalidSignature`.
+`X-AC-bad-child` passes the body check and fails the producer signature.
+The changed-byte controls preserve TRACE JSON validity and invalidate COSE
+framing. `X-TA-bad-child` and `X-CA-bad-child` use reissued, valid native
+parents over the fixed invalid r1 child. The shared Capsule parent uses
+the same body and producer envelope as `X-AC-ok`.
+
+Normal replay uses only Node built-ins. For an independent recapture use an
+existing Python environment with the pinned TRACE, Capsule and scitt-cose
+sources and their dependencies. Check the actual source revisions against
+the manifest first. The helper copies those labels and does not discover
+revisions. Set `PEERS` to the directory containing those checkouts.
+
+```sh
+out=$(mktemp -d)
+PYTHONPATH="$PEERS/trace-spec/src:$PEERS/agent-action-capsule/python:$PEERS/scitt-cose" python3 -B test-vectors/citations-2/capture.py "$out"
+```
+
+Compare raw records and result fields except the new capture time. TRACE
+uses the fixed evaluation instant 1797246982 and the example key or
+independent reissued-parent key. Capsule checks the body, envelope signature
+and pinned producer key. No network lookup or native executable is selected
+by the child.

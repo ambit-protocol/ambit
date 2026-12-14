@@ -4,25 +4,29 @@
 
 Ambit is the receiver’s check for one effectful agent action, such as a refund. Check a tamper-evident receipt directly or resolve it from a TRACE record or Capsule. Compare the action with independent approval records, inspect the bound readback and count postings in a supplied resource history. Each finding has its own scope.
 
-The AAIF Sandbox proposal is pending. Sandbox status is not an endorsement.
-
 ## Boundaries
 
-Technical draft for the [pinned revisions](MANIFEST.json).
+Ambit is an embeddable receipt verification profile. These boundaries describe local tests at the [pinned revisions](MANIFEST.json). The T, C and P case IDs below identify native comparison probes, outside the Ambit runner.
 
-- **Native overlap.** TRACE verifies record signatures and delegation links, Agent Action Capsule checks producer envelopes and checkpoint proofs, and Prismor checks the integrity and order of decision trails. Ambit checks receipt integrity and can compare a supplied sequence against a witnessed checkpoint.
-- **Receiver checks.** Ambit compares the receipt with independently supplied call terms, approvals, readback fields, posting history, historical status and range evidence. Each finding records its own limits.
-- **Outside scope.** Ambit provides no runtime enforcement, log service, transport or new cryptography. Native parent verification and resource authentication stay with their respective verifiers.
+| Evidence source | Checks to reuse |
+| --- | --- |
+| TRACE | Use PIC to authenticate exact call authorization and independent observations. Keep delegation ancestry, stream gaps, retry evidence and revocation bundle freshness with TRACE (`amount`, `T-observer`, `T-delegation`, `T-gap`, `T-retry`, `T-freshness`). A receiver comparison can run as a PIC transition predicate. |
+| Agent Action Capsule and companions | Use producer and reviewer checks, selective disclosure, bilateral evidence and settlement records (`C-reviewer`, `C-disclosure`, `C-bilateral`). Reuse rotation history, CLL witness proofs and pre-dispatch reservations (`C-rotation`, `C-witness`, `C-reserve`). |
+| Prismor | Leave device capture, normalization, redaction and local trail diagnostics with the recorder (`P-normalize`, `P-redact`, `P-order`, `P-tail`, `P-resign`). |
+
+Generic tamper detection and exact call binding overlap with existing tools. Keep r1 compatibility (`changed-amount`, `valid-hybrid`) and defer additional signature suites and log formats. The synthetic refund mapping and first-checkpoint adapter are optional. Ambit runs no log service, enforces no spending limit at dispatch and cannot prevent retries or establish settlement.
 
 ## Ambit's own surface
 
-If TRACE or Capsule hosts the profile, preserve these interfaces and tests.
+Ambit specifies three decisions a receiver can reproduce across carriers.
 
-- Keep a separate code and one plain sentence per receiver check, including the reason for a skipped check.
-- Protect the ordered signer list inside the signed payload and verify every listed signature in that order.
-- Verify the digest of the exact readback bytes and report their mapped meaning separately.
-- Keep the [case suite](MANIFEST.json), including [four public problems](#four-problems-to-reproduce) covering cross-run approval reuse, duplicate postings, changed checkout terms and missing rail evidence.
-- Preserve the [r1 conformance claim](IMPLEMENTING.md#exact-claim-for-revision-r1) with its 37 required CLI results and exit codes. Report optional receiver suite results separately.
+1. **Which occurrence did the approval cover, and what did the resource report?** Check occurrence, terms, reviewer scope and prior use separately from readback. In `reused-call` the approval belongs to another run even though the readback matches. In `B11-outsider` the reviewer lacks authority. Adding a mapping changes `unmapped-26` from `not_checked` to `readback_mismatch` in `mapped-26`. The outcome in `no-rail` remains `not_established`.
+2. **How many effects are visible, and what fits the grant?** Count distinct resource posting IDs over covered attempts (`retry-once`, `retry-twice`). Total prior postings once per case and grant, then add the current action once (`grant-repeated`, `grant-second`). Two citations of one child preserve both paths without adding a second charge (`X-shared`). Missing coverage limits the conclusion (`retry-short`, `grant-partial`).
+3. **What was known at dispatch, and what did a later disclosure change?** Check each hop and pinned key (`status-middle`). Keep the original `valid_at_dispatch` alongside the later `key_revoked_before_signing` in `status-compromise`. Independent time evidence matters in `status-issuer-clock`.
+
+The receiver authenticates approvals, grant terms, mappings, history coverage, clocks, key pins and snapshots. Keep the per-check codes, sentences and skip reasons. A valid parent can cite an invalid child in either direction (`X-TA-bad-child`, `X-AT-bad-child`, `X-AC-bad-child`).
+
+**Hosting option.** TRACE could host Ambit as a named profile with its own rules, result codes, [case suite](MANIFEST.json) and [conformance claim](IMPLEMENTING.md#exact-claim-for-revision-r1). Keep the receiver reports separate from TRACE verification and the 37-case r1 CLI claim separate from optional suites. Preserve equivalent checks for `bare-refund`, `trace-refund` and `capsule-refund`. This is a proposal.
 
 ## Run offline
 
@@ -32,7 +36,7 @@ Use Node.js 24.22.0 with Ed25519 and ML-DSA-65 support, as in [CI](.github/workf
 node --run test
 ```
 
-The equivalent npm command is `npm test`. This checks the [37 fixed cases](test-vectors/ambit-receipt-v1/fixed/manifest.json), repeats them with fresh keys, runs CLI and input tests, and checks 36 expectation, 15 citation, 30 r2 and 30 r3 receiver cases (148 cases in all). See the [suite index](MANIFEST.json) and [separate conformance claims](IMPLEMENTING.md). For just the fixed set, run `node test-vectors/ambit-receipt-v1/check.mjs`.
+The equivalent npm command is `npm test`. This checks the [37 fixed cases](test-vectors/ambit-receipt-v1/fixed/manifest.json), repeats them with fresh keys, runs CLI and input tests, and checks 36 e1, 15 c1, 30 r2, 30 r3 and 17 c2 cases (165 cases in all). See the [suite index](MANIFEST.json) and [separate conformance claims](IMPLEMENTING.md). For just the fixed set, run `node test-vectors/ambit-receipt-v1/check.mjs`.
 
 ## Four problems to reproduce
 
@@ -103,6 +107,21 @@ Both controls return three `ok` fields. Withholding the Capsule type declaration
 reports informational `reference_type_unresolved` and skips the child.
 Compare `bare-refund`, `trace-refund` and `capsule-refund` with the case runner.
 Each checks the same USD 73 child and receiver terms. The runner leaves parent authentication to the native tools. The [native mapping notes](profiles/receiver-cases.md#native-paths-and-reporting) cover the PIC bridge and Capsule cross-party evidence and settlement records.
+
+## Cite a TRACE record or Capsule producer envelope
+
+The [c2 adapter](IMPLEMENTING.md#citation-adapter-c2) uses the existing r1 observed evidence reference. The receiver supplies the exact child bytes and an optional detached native result. Run from the repository root.
+
+```sh
+v=test-vectors/citations-2
+node tools/cite-check.mjs outward trace "$v/X-AT-ok.json" "$v/trust.json" examples/citations/trace-v0.2.json "$v/native/X-AT-ok.result.json"
+node tools/case-runner.mjs X-AC-bad-child
+node tools/case-runner.mjs X-AT-unbound
+node tools/case-runner.mjs X-AT-missing
+node tools/case-runner.mjs X-shared
+```
+
+The first command returns `ok / ok / child_verified` for pointer, digest and child. In `X-AC-bad-child`, r1 still returns `ok` and the bound native rejection gives `child_invalid`. A result for other bytes gives `child_result_unbound`. Omitting it gives `child_not_checked`. Ambit checks the binding. The receiver must authenticate the native report and decide whether its policy and time are acceptable.
 
 ## Check an expected call and approval
 

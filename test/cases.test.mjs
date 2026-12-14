@@ -35,7 +35,7 @@ test(ids.length + ' case reports preserve layer results, effective input hashes 
         assert.ok(check.skip_reason, id);
       }
     }
-    assert.equal(codes.parent, 'not_checked');
+    assert.equal(codes.parent, report.direction === 'outward' ? codes.receipt : 'not_checked');
     if (suite === 'r1') assert.equal(codes.receipt, c.expected, id);
     if (suite === 'e1') {
       assert.equal(result.expectation, c.expected, id);

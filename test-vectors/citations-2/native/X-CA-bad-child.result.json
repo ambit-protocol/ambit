@@ -1,0 +1,8 @@
+{
+  "type": "capsule",
+  "verifier": "agent_action_capsule.producer_envelope.verify_producer_envelope",
+  "sha": "c642cae462fbb57a75029739f9e6f7fa56539d58",
+  "input_sha256": "427fde43d53992140974fdb56987fec1adf171b8ae4912e09b142b354a2c678d",
+  "result": "verified",
+  "time": 1797257071
+}

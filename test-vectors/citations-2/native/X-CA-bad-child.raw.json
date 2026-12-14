@@ -1,0 +1,37 @@
+{
+  "body": {
+    "ok": true,
+    "findings": [
+      {
+        "code": "unknown_registry_value",
+        "detail": "effect.type='payments.refund' is not a seeded effect.type value; informational, not rejected (\u00a712)",
+        "severity": "info",
+        "check": 8
+      },
+      {
+        "code": "reference_type_unresolved",
+        "detail": "references[0].type is not agent-action-capsule, the one artifact type this verifier accepts; Unresolved (cause: context), informational, not rejected (\u00a75.5.5)",
+        "severity": "info",
+        "check": 8
+      }
+    ],
+    "assurance": {
+      "effect_mode": "confirmed",
+      "attestation_mode": "self_attested",
+      "ledger_mode": "standalone"
+    },
+    "capsule_id": "3c4789a42ae6ad32eafea2d686c7824e22f14c3b698272479fa357daa5ffff5a"
+  },
+  "body_sha256": "6b341d31e7813465624a86154dbf2cb0c2441c77317ffa44830c17be7141a582",
+  "envelope": {
+    "ok": true,
+    "findings": [],
+    "capsule_id": "3c4789a42ae6ad32eafea2d686c7824e22f14c3b698272479fa357daa5ffff5a",
+    "public_key": "1577cb3371ba5500e1050aed6193d203c70bb80f551d4699cd5a57d146cfac98",
+    "alg": -8,
+    "kid": "1577cb3371ba5500e1050aed6193d203c70bb80f551d4699cd5a57d146cfac98",
+    "signature_checked": true,
+    "detail": ""
+  },
+  "pinned_public_key": "1577cb3371ba5500e1050aed6193d203c70bb80f551d4699cd5a57d146cfac98"
+}

@@ -1,0 +1,42 @@
+{
+  "revocation": {
+    "outcome": "no_check_performed",
+    "cause": null,
+    "evidence": {}
+  },
+  "trusted_key_thumbprint": "HrCae4uhp2VcL_E4tsodz-nLQvyR7AZ5vwsIgDaBOyw",
+  "citations": {
+    "appraisal.policy_ref": {
+      "outcome": "not_attempted",
+      "cause": "no_resolver",
+      "evidence": {}
+    },
+    "runtime.rim_uri": {
+      "outcome": "not_attempted",
+      "cause": "no_resolver",
+      "evidence": {}
+    },
+    "model.aibom_uri": {
+      "outcome": "not_attempted",
+      "cause": "no_resolver",
+      "evidence": {}
+    },
+    "transparency": {
+      "outcome": "not_attempted",
+      "cause": "surface_deferred",
+      "evidence": {
+        "reason": "coordinated in agentrust-io/trace-tests#92; spec section 7 open question 3"
+      }
+    }
+  },
+  "platform_measurement": {
+    "outcome": "not_attempted",
+    "cause": "no_appraiser",
+    "evidence": {},
+    "layers": {}
+  },
+  "profile": "tag:agentrust-io.com,2026:trace-v0.2",
+  "accepted_profiles": [
+    "tag:agentrust-io.com,2026:trace-v0.2"
+  ]
+}

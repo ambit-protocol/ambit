@@ -1,0 +1,8 @@
+{
+  "type": "trace",
+  "verifier": "agentrust_trace.verify_record",
+  "sha": "9cf7c2e1463f7f436a975684bcb81691544078f2",
+  "input_sha256": "f79f0d021ac12b0a9f22354ca3b8c431a504134336a2cdfbd2aa0b1aef27540d",
+  "result": "verified",
+  "time": 1797257071
+}

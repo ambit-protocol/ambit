@@ -1,0 +1,20 @@
+{
+  "profile": "ambit-receipt-trust-v1",
+  "bindings": [
+    {
+      "issuer": "synthetic-refund-issuer",
+      "synthetic": true,
+      "tool_paths": [
+        "payments.refund",
+        "payments.refund-alternate"
+      ],
+      "keys": [
+        {
+          "algorithm": "Ed25519",
+          "keyid": "ab1321266444bd902b7694b58f352019acee3e8faf89985e94f4ca336cc35e60",
+          "public_key": "MCowBQYDK2VwAyEAzKrEDw9/bajsLiDVsa7wNMCguweHdpn5kJbp/xWcOTI="
+        }
+      ]
+    }
+  ]
+}

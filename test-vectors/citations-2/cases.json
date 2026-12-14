@@ -1,0 +1,508 @@
+[
+  {
+    "id": "X-AT-ok",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-ok.json",
+        "result": "test-vectors/citations-2/native/X-AT-ok.result.json"
+      }
+    ],
+    "files": {
+      "child": "examples/citations/trace-v0.2.json",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_verified"
+        ]
+      ],
+      "exit": 0
+    }
+  },
+  {
+    "id": "X-AT-bad-child",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-bad-child.json",
+        "result": "test-vectors/citations-2/native/X-AT-bad-child.result.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/trace-invalid.json",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_invalid"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AT-changed-bytes",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-ok.json",
+        "result": "test-vectors/citations-2/native/X-AT-changed-bytes.result.json"
+      }
+    ],
+    "files": {
+      "child": "examples/citations/trace-v0.2.json",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "append_space": true,
+    "expected": {
+      "receipt": "digest_mismatch",
+      "citations": [
+        [
+          "ok",
+          "digest_mismatch",
+          "child_not_checked"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AT-unbound",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-bad-child.json",
+        "result": "test-vectors/citations-2/native/X-AT-ok.result.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/trace-invalid.json",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_result_unbound"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AT-missing",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-ok.json"
+      }
+    ],
+    "files": {
+      "child": "examples/citations/trace-v0.2.json",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_not_checked"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AC-ok",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-AC-ok.json",
+        "result": "test-vectors/citations-2/native/X-AC-ok.result.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/capsule.cose",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_verified"
+        ]
+      ],
+      "exit": 0
+    }
+  },
+  {
+    "id": "X-AC-bad-child",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-AC-bad-child.json",
+        "result": "test-vectors/citations-2/native/X-AC-bad-child.result.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/capsule-invalid.cose",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_invalid"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AC-changed-bytes",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-AC-ok.json",
+        "result": "test-vectors/citations-2/native/X-AC-changed-bytes.result.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/capsule.cose",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "append_space": true,
+    "expected": {
+      "receipt": "digest_mismatch",
+      "citations": [
+        [
+          "ok",
+          "digest_mismatch",
+          "child_not_checked"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AC-unbound",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-AC-ok.json",
+        "result": "test-vectors/citations-2/native/X-AC-bad-child.result.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/capsule.cose",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_result_unbound"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AC-missing",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-AC-ok.json"
+      }
+    ],
+    "files": {
+      "child": "test-vectors/citations-2/capsule.cose",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_not_checked"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-AT-wrong-type",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-AT-ok.json",
+        "result": "test-vectors/citations-2/native/X-AC-ok.result.json"
+      }
+    ],
+    "files": {
+      "child": "examples/citations/trace-v0.2.json",
+      "trust": "test-vectors/citations-2/trust.json"
+    },
+    "expected": {
+      "receipt": "missing_evidence",
+      "citations": [
+        [
+          "malformed",
+          "not_checked",
+          "child_not_checked"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-TA-bad-child",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-TA-bad-child.json"
+      }
+    ],
+    "files": {
+      "envelope": "test-vectors/ambit-receipt-v1/fixed/invalid-signature-ed25519.json",
+      "trust": "test-vectors/ambit-receipt-v1/fixed/trust.json",
+      "readback": "test-vectors/ambit-receipt-v1/fixed/refund-readback.json"
+    },
+    "expected": {
+      "receipt": "invalid_signature",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "invalid_signature"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-CA-bad-child",
+    "parents": [
+      {
+        "type": "capsule",
+        "file": "test-vectors/citations-2/X-CA-bad-child.json"
+      }
+    ],
+    "files": {
+      "envelope": "test-vectors/ambit-receipt-v1/fixed/invalid-signature-ed25519.json",
+      "trust": "test-vectors/ambit-receipt-v1/fixed/trust.json",
+      "readback": "test-vectors/ambit-receipt-v1/fixed/refund-readback.json",
+      "declaration": "examples/citations/ambit-receipt-v1.md"
+    },
+    "expected": {
+      "receipt": "invalid_signature",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "invalid_signature"
+        ]
+      ],
+      "exit": 1
+    }
+  },
+  {
+    "id": "X-shared",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-shared.json"
+      },
+      {
+        "type": "capsule",
+        "file": "examples/citations/capsule-07.json"
+      }
+    ],
+    "files": {
+      "envelope": "test-vectors/ambit-receipt-v1/fixed/valid-hybrid.json",
+      "trust": "test-vectors/ambit-receipt-v1/fixed/trust.json",
+      "readback": "test-vectors/ambit-receipt-v1/fixed/refund-readback.json",
+      "declaration": "examples/citations/ambit-receipt-v1.md",
+      "receiver": "test-vectors/citations-2/receiver.json",
+      "query": "test-vectors/receiver-2/query.json",
+      "history": "test-vectors/receiver-2/one.json",
+      "budget": "test-vectors/citations-2/budget.json",
+      "postings": "test-vectors/citations-2/prior.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "ok"
+        ],
+        [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      ],
+      "exit": 0,
+      "authorization": "ok",
+      "reconciliation": "single_effect",
+      "cumulative": "within_grant",
+      "prior_postings": 1,
+      "total_minor": "8800"
+    }
+  },
+  {
+    "id": "X-shared-two",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-shared.json"
+      },
+      {
+        "type": "capsule",
+        "file": "examples/citations/capsule-07.json"
+      }
+    ],
+    "files": {
+      "envelope": "test-vectors/ambit-receipt-v1/fixed/valid-hybrid.json",
+      "trust": "test-vectors/ambit-receipt-v1/fixed/trust.json",
+      "readback": "test-vectors/ambit-receipt-v1/fixed/refund-readback.json",
+      "declaration": "examples/citations/ambit-receipt-v1.md",
+      "receiver": "test-vectors/citations-2/receiver.json",
+      "query": "test-vectors/receiver-2/query.json",
+      "history": "test-vectors/receiver-2/two.json",
+      "budget": "test-vectors/citations-2/budget.json",
+      "postings": "test-vectors/citations-2/prior.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "ok"
+        ],
+        [
+          "ok",
+          "ok",
+          "ok"
+        ]
+      ],
+      "exit": 0,
+      "authorization": "ok",
+      "reconciliation": "duplicate_effect",
+      "cumulative": "within_grant",
+      "prior_postings": 1,
+      "total_minor": "8800"
+    }
+  },
+  {
+    "id": "X-AT-shared",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-ok.json",
+        "result": "test-vectors/citations-2/native/X-AT-ok.result.json"
+      },
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/retry.json",
+        "result": "test-vectors/citations-2/native/X-AT-ok.result.json"
+      }
+    ],
+    "files": {
+      "child": "examples/citations/trace-v0.2.json",
+      "trust": "test-vectors/citations-2/trust.json",
+      "receiver": "test-vectors/citations-2/receiver.json",
+      "query": "test-vectors/receiver-2/query.json",
+      "history": "test-vectors/receiver-2/one.json",
+      "budget": "test-vectors/citations-2/budget.json",
+      "postings": "test-vectors/citations-2/prior.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_verified"
+        ],
+        [
+          "ok",
+          "ok",
+          "child_verified"
+        ]
+      ],
+      "exit": 0,
+      "authorization": "ok",
+      "reconciliation": "single_effect",
+      "cumulative": "within_grant",
+      "prior_postings": 1,
+      "total_minor": "8800"
+    }
+  },
+  {
+    "id": "X-AT-shared-two",
+    "parents": [
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/X-AT-ok.json",
+        "result": "test-vectors/citations-2/native/X-AT-ok.result.json"
+      },
+      {
+        "type": "trace",
+        "file": "test-vectors/citations-2/retry.json",
+        "result": "test-vectors/citations-2/native/X-AT-ok.result.json"
+      }
+    ],
+    "files": {
+      "child": "examples/citations/trace-v0.2.json",
+      "trust": "test-vectors/citations-2/trust.json",
+      "receiver": "test-vectors/citations-2/receiver.json",
+      "query": "test-vectors/receiver-2/query.json",
+      "history": "test-vectors/receiver-2/two.json",
+      "budget": "test-vectors/citations-2/budget.json",
+      "postings": "test-vectors/citations-2/prior.json"
+    },
+    "expected": {
+      "receipt": "ok",
+      "citations": [
+        [
+          "ok",
+          "ok",
+          "child_verified"
+        ],
+        [
+          "ok",
+          "ok",
+          "child_verified"
+        ]
+      ],
+      "exit": 0,
+      "authorization": "ok",
+      "reconciliation": "duplicate_effect",
+      "cumulative": "within_grant",
+      "prior_postings": 1,
+      "total_minor": "8800"
+    }
+  }
+]

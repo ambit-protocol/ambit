@@ -1,0 +1,42 @@
+{
+  "body": {
+    "ok": true,
+    "findings": [
+      {
+        "code": "unknown_registry_value",
+        "detail": "effect.type='payments.refund' is not a seeded effect.type value; informational, not rejected (\u00a712)",
+        "severity": "info",
+        "check": 8
+      },
+      {
+        "code": "reference_type_unresolved",
+        "detail": "references[0].type is not agent-action-capsule, the one artifact type this verifier accepts; Unresolved (cause: context), informational, not rejected (\u00a75.5.5)",
+        "severity": "info",
+        "check": 8
+      }
+    ],
+    "assurance": {
+      "effect_mode": "confirmed",
+      "attestation_mode": "self_attested",
+      "ledger_mode": "standalone"
+    },
+    "capsule_id": "fed4bcfad4a02179163a728afd066ef56514e0e3b8b198bf0339a3c54bc937bf"
+  },
+  "body_sha256": "bd453fa5fef207f70c6b9633f04b87f97198dbfc127384088ddd81e196241c34",
+  "envelope": {
+    "ok": false,
+    "findings": [
+      {
+        "code": "envelope_malformed",
+        "detail": "trailing bytes after the COSE_Sign1 message (1 extra) \u2014 rejected as malleable"
+      }
+    ],
+    "capsule_id": "fed4bcfad4a02179163a728afd066ef56514e0e3b8b198bf0339a3c54bc937bf",
+    "public_key": null,
+    "alg": 0,
+    "kid": null,
+    "signature_checked": true,
+    "detail": ""
+  },
+  "pinned_public_key": "1577cb3371ba5500e1050aed6193d203c70bb80f551d4699cd5a57d146cfac98"
+}

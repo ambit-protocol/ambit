@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added citation adapter c2 with 17 cases, bringing the local total to 165. The 148 earlier cases retain their expected results. The r1 profile, verifier, vectors and CLI exit codes are unchanged.
+- Added separate outward pointer, digest and child findings for TRACE records and Capsule producer envelopes. The receiver supplies detached native results. The fixtures retain native signature failures and matching positive controls.
+- Preserved both citations of a shared child while computing one receiver view per action. Added controls for two distinct postings. Documented the receiver decisions, native checks and TRACE hosting option.
+
 - Added receiver revision r3 with 30 cases, bringing the offline suite to 148. The original 118 cases and the r1 claim remain unchanged.
 - Added case totals under a grant, dispatch and signing status with separate later findings, and a witnessed sequence check with a separate TRACE inclusion report.
 - Extended the direct receiver CLI and case runner with optional local inputs, evidence hashes and per-check reasons. Documented the profile boundaries and conformance surface.

@@ -1,0 +1,45 @@
+{
+  "profile": "ambit-expectation-v1",
+  "evaluated_at": 1797242400,
+  "action": {
+    "id": "act_refund_001",
+    "tool_path": "payments.refund",
+    "semantics": {
+      "amount": {
+        "scale": "2",
+        "unit": "USD",
+        "value": "7300"
+      },
+      "operation": "refund",
+      "target": "refund-case-001",
+      "test_labels": {
+        "2": "second",
+        "10": "tenth",
+        "🧾": "reçu",
+        "": "private use"
+      }
+    }
+  },
+  "approval": {
+    "id": "approval:synthetic-refund-001",
+    "decision": "approve",
+    "approver": "reviewer-1",
+    "delegation_ref": "delegation:synthetic-payments",
+    "action_id": "act_refund_001",
+    "semantic_fingerprint": "9b578c60f0c4f109a034bb74be7f7cfddd5a27d2bc5dc92626c2d03503767725"
+  },
+  "delegation": {
+    "id": "delegation:synthetic-payments",
+    "approver": "reviewer-1",
+    "tool_path": "payments.refund",
+    "operation": "refund",
+    "target": "refund-case-001",
+    "limit": {
+      "scale": "2",
+      "unit": "USD",
+      "value": "8800"
+    },
+    "expires_at": 1797246000
+  },
+  "seen_approval_ids": []
+}

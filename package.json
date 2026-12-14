@@ -10,6 +10,6 @@
   "dependencies": {},
   "scripts": {
     "vectors": "node test-vectors/ambit-receipt-v1/check.mjs",
-    "test": "node test-vectors/ambit-receipt-v1/check.mjs && node --test test/verify.test.mjs test/receiver.test.mjs test/cases.test.mjs test/receiver-3.test.mjs"
+    "test": "node test-vectors/ambit-receipt-v1/check.mjs && node --test test/verify.test.mjs test/receiver.test.mjs test/cases.test.mjs test/receiver-3.test.mjs test/citations-2.test.mjs"
   }
 }

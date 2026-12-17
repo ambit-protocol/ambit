@@ -1,0 +1,96 @@
+{
+  "ambit": "8a67a26ed794c7d8ad410bf0e5a76a19969a7298",
+  "use_case": "PR #27 revision 3, 7955776cc26938e7122d931f49cfc597ca378b97",
+  "basis": "Blind predictions for synthetic records. Compare each named check independently. Outcome is the Ambit runner's describe() finding. Use-case words interpret the indicated part of each scenario. They are not settlement findings.",
+  "cases": [
+    {
+      "case": 1,
+      "use_case_word": "outside the mandate",
+      "scope": "Compare a purported £126 approval against the original £120 delegation with zero prior spend. No dispatch enforcement.",
+      "runs": {
+        "original-limit": {
+          "receipt": "ok", "authorization": "approver_out_of_scope", "expectation": "approver_out_of_scope", "prior_use": "not_checked", "readback_meaning": "ok", "reconciliation": "history_absent", "cumulative": "cumulative_over_grant", "outcome": "not_established"
+        }
+      }
+    },
+    {
+      "case": 2,
+      "use_case_word": "within the mandate",
+      "scope": "New £126 approval and matching new authority, valid at the supplied dispatch time, one posting. Live consent and required parties' decisions are out of Ambit's scope.",
+      "runs": {
+        "fresh-approval": {
+          "receipt": "ok", "authorization": "ok", "expectation": "ok", "prior_use": "not_seen", "readback_meaning": "ok", "reconciliation": "single_effect", "cumulative": "within_grant", "status": "valid_at_dispatch", "outcome": "not_established"
+        }
+      }
+    },
+    {
+      "case": 3,
+      "use_case_word": "approval covers a different revision",
+      "additional_word": "mandate expired or revoked",
+      "scope": "R1 approval fingerprint with R2 terms on the same occurrence. Separately revoke the approval-specific delegation before a recorded dispatch. Blocking initiation or verifying live approval revocation is out of Ambit's scope.",
+      "runs": {
+        "late-revision": {
+          "receipt": "ok", "authorization": "approval_not_bound", "expectation": "approval_not_bound", "prior_use": "not_checked", "readback_meaning": "ok", "reconciliation": "history_absent", "outcome": "not_established"
+        },
+        "revoked-hop": {
+          "receipt": "ok", "authorization": "ok", "expectation": "ok", "prior_use": "not_seen", "readback_meaning": "ok", "reconciliation": "history_absent", "status": "revoked_before_dispatch", "outcome": "not_established"
+        }
+      }
+    },
+    {
+      "case": 4,
+      "use_case_word": "outcome unknown",
+      "scope": "P/A is unresolved. P/B has fresh approval and only B has a posting in the A+B query. Recheck A unchanged. The receiver supplies the link across approvals, persistent recovery state is out of Ambit's scope.",
+      "runs": {
+        "lost-a": {
+          "receipt": "unknown_outcome", "authorization": "not_checked", "expectation": "not_checked", "prior_use": "not_checked", "readback_meaning": "not_checked", "reconciliation": "not_checked", "outcome": "not_checked"
+        },
+        "retry-b": {
+          "receipt": "ok", "authorization": "ok", "expectation": "ok", "prior_use": "not_seen", "readback_meaning": "ok", "reconciliation": "history_incomplete", "outcome": "not_established"
+        }
+      }
+    },
+    {
+      "case": 5,
+      "use_case_word": "within the mandate",
+      "additional_word": "outcome unknown",
+      "scope": "Separate Q with its own approval and posting while P/A remains unresolved. Independent checks only. Actual completion and scheduling are out of Ambit's scope.",
+      "runs": {
+        "separate-q": {
+          "receipt": "ok", "authorization": "ok", "expectation": "ok", "prior_use": "not_seen", "readback_meaning": "ok", "reconciliation": "single_effect", "outcome": "not_established"
+        },
+        "lost-a": {
+          "receipt": "unknown_outcome", "authorization": "not_checked", "expectation": "not_checked", "prior_use": "not_checked", "readback_meaning": "not_checked", "reconciliation": "not_checked", "outcome": "not_checked"
+        }
+      }
+    },
+    {
+      "case": 6,
+      "use_case_word": "outcome unknown",
+      "additional_word": "refused before dispatch",
+      "scope": "Out of Ambit's scope for B. No native check or code for verified refusal before dispatch. In a separate branch, probe a deny with null execution reference and explicit unknown, which cannot settle either attempt. Keep A unchanged.",
+      "verified_refusal_code": null,
+      "runs": {
+        "lost-a": {
+          "receipt": "unknown_outcome", "authorization": "not_checked", "expectation": "not_checked", "prior_use": "not_checked", "readback_meaning": "not_checked", "reconciliation": "not_checked", "outcome": "not_checked"
+        },
+        "deny-only": {
+          "receipt": "unknown_outcome", "authorization": "not_checked", "expectation": "not_checked", "prior_use": "not_checked", "readback_meaning": "not_checked", "reconciliation": "not_checked", "outcome": "not_checked"
+        }
+      }
+    },
+    {
+      "case": 7,
+      "use_case_word": "not established",
+      "scope": "Only the merchant reports the charge. Also run the built-in issuer-only refund as a control. No independent provider figure.",
+      "runs": {
+        "merchant-only": {
+          "receipt": "ok", "authorization": "ok", "expectation": "ok", "prior_use": "not_seen", "readback_meaning": "ok", "reconciliation": "history_absent", "outcome": "not_established"
+        },
+        "no-rail": {
+          "receipt": "ok", "authorization": "ok", "prior_use": "not_seen", "readback_meaning": "ok", "reconciliation": "history_absent", "outcome": "not_established"
+        }
+      }
+    }
+  ]
+}

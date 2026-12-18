@@ -1,0 +1,23 @@
+{
+  "policy": "synthetic-v1",
+  "evaluated_at": 1797508960,
+  "complete_through": 1797508960,
+  "hops": [
+    {
+      "id": "step-up-R1",
+      "source": "test-archive",
+      "valid_from": 1797508800,
+      "expires_at": 1797512400,
+      "revocations": []
+    }
+  ],
+  "keys": [
+    {
+      "id": "d70c3e5728575fb9704efea2f63780fdcbe62229e4caecaee93671cebd90c4d6",
+      "source": "test-archive",
+      "valid_from": 1797508800,
+      "expires_at": 1797512400,
+      "revocations": []
+    }
+  ]
+}

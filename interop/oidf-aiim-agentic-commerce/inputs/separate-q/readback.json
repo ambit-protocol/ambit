@@ -1,0 +1,12 @@
+{
+  "source": "merchant:shop.example",
+  "purchase_id": "Q",
+  "attempt_id": "Q/A",
+  "target": "test-payee-17",
+  "amount": {
+    "unit": "GBP",
+    "scale": "2",
+    "value": "12600"
+  },
+  "status": "charged"
+}

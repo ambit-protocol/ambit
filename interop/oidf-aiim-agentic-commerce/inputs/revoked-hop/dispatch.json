@@ -1,0 +1,17 @@
+{
+  "envelope_sha256": "10b98af68ac02df3bd3ca25ee3d6533633787e28df44e75289051652895101cd",
+  "hop_ids": [
+    "step-up-R1"
+  ],
+  "approved_at": 1797508890,
+  "dispatch": {
+    "at": 1797508910,
+    "source": "test-clock",
+    "time_evidence": "independent"
+  },
+  "signing": {
+    "at": 1797508920,
+    "source": "test-clock",
+    "time_evidence": "independent"
+  }
+}

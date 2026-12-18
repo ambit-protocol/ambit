@@ -1,0 +1,13 @@
+{
+  "operation_id": "P",
+  "from": 1797508800,
+  "through": 1797509080,
+  "complete": true,
+  "postings": [
+    {
+      "attempt_id": "P/B",
+      "posting_id": "test-post:P/B",
+      "at": 1797509035
+    }
+  ]
+}

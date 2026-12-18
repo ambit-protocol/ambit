@@ -1,0 +1,44 @@
+{
+  "parent": {
+    "applicable": false,
+    "code": "not_checked",
+    "sentence": "The input has no parent record.",
+    "skip_reason": "The input has no parent record."
+  },
+  "resolution": {
+    "applicable": false,
+    "code": "not_checked",
+    "sentence": "A bare input has no parent pointer.",
+    "skip_reason": "A bare input has no parent pointer."
+  },
+  "receipt": {
+    "applicable": true,
+    "code": "ok",
+    "sentence": "The receipt signatures, action fingerprint and supplied readback digest verified under the supplied trust settings."
+  },
+  "authorization": {
+    "applicable": true,
+    "code": "ok",
+    "sentence": "The call and approval match the supplied terms and delegation at the receiver’s evaluation time."
+  },
+  "prior_use": {
+    "applicable": true,
+    "code": "not_seen",
+    "sentence": "The approval ID was absent from the supplied prior-use snapshot."
+  },
+  "readback_meaning": {
+    "applicable": true,
+    "code": "ok",
+    "sentence": "The mapped target, amount in minor units, currency and status match the receiver’s terms."
+  },
+  "reconciliation": {
+    "applicable": true,
+    "code": "single_effect",
+    "sentence": "The supplied history reports one distinct posting for this operation in the requested window."
+  },
+  "outcome": {
+    "applicable": true,
+    "code": "not_established",
+    "sentence": "No independently authenticated resource or rail record establishes the business outcome."
+  }
+}

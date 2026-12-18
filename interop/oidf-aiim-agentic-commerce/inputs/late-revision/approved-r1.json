@@ -1,0 +1,35 @@
+{
+  "id": "basket/A",
+  "tool_path": "checkout.purchase",
+  "semantics": {
+    "purchase_id": "basket",
+    "revision": "R1",
+    "operation": "purchase",
+    "target": "test-payee-17",
+    "merchant": "merchant:shop.example",
+    "payee_role": "seller",
+    "principal": "buyer:test-10",
+    "items": [
+      {
+        "sku": "running-shoes-10",
+        "quantity": 1,
+        "amount": {
+          "unit": "GBP",
+          "scale": "2",
+          "value": "11800"
+        }
+      }
+    ],
+    "shipping": {
+      "unit": "GBP",
+      "scale": "2",
+      "value": "800"
+    },
+    "amount": {
+      "unit": "GBP",
+      "scale": "2",
+      "value": "12600"
+    },
+    "expires_at": 1797512400
+  }
+}

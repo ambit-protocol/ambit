@@ -1,0 +1,10 @@
+{
+  "action_id": "M/A",
+  "approval_id": "only-M",
+  "operation_id": "M",
+  "attempt_ids": [
+    "M/A"
+  ],
+  "from": 1797508800,
+  "through": 1797508960
+}

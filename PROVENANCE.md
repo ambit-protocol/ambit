@@ -174,3 +174,14 @@ implementations at the [pinned revisions](MANIFEST.json) for fixture preparation
 The [native outputs](test-vectors/citations-2/native/) retain their diagnostics.
 The receiver, tests and new documentation are local draft work. Neither the
 native implementations nor private keys are included.
+
+## OpenID AIIM agentic commerce, 2026-12-18
+
+The [interop folder](interop/oidf-aiim-agentic-commerce/) contains original
+Apache-2.0 work based on the acceptance cases and outcome terms in
+[revision 3 of the use case](https://github.com/frostyhand/cg-ai-identity-management/blob/7955776cc26938e7122d931f49cfc597ca378b97/deliverable/use-cases/agentic-commerce.md).
+The expected verdicts precede the run. The generator produced synthetic
+purchase inputs with an ephemeral Ed25519 key. Only the public key is included.
+The replay script, README and results table document the receiver checks.
+The reports and replay results come from [Ambit at `8a67a26`](https://github.com/ambit-protocol/ambit/tree/8a67a26ed794c7d8ad410bf0e5a76a19969a7298),
+including the existing `no-rail` refund control.

@@ -1,0 +1,51 @@
+{
+  "parent": {
+    "applicable": false,
+    "code": "not_checked",
+    "sentence": "The input has no parent record.",
+    "skip_reason": "The input has no parent record."
+  },
+  "resolution": {
+    "applicable": false,
+    "code": "not_checked",
+    "sentence": "A bare input has no parent pointer.",
+    "skip_reason": "A bare input has no parent pointer."
+  },
+  "receipt": {
+    "applicable": true,
+    "code": "ok",
+    "sentence": "The receipt signatures, action fingerprint and supplied readback digest verified under the supplied trust settings."
+  },
+  "authorization": {
+    "applicable": true,
+    "code": "approver_out_of_scope",
+    "sentence": "The supplied delegation does not cover this reviewer and call at the chosen time."
+  },
+  "prior_use": {
+    "applicable": true,
+    "code": "not_checked",
+    "sentence": "Prior use was skipped because no in-scope approval matched.",
+    "skip_reason": "Prior use was skipped because no in-scope approval matched."
+  },
+  "readback_meaning": {
+    "applicable": true,
+    "code": "ok",
+    "sentence": "The mapped target, amount in minor units, currency and status match the receiver’s terms."
+  },
+  "reconciliation": {
+    "applicable": true,
+    "code": "history_absent",
+    "sentence": "No resource history was supplied to count postings for this operation.",
+    "skip_reason": "No resource history was supplied to count postings for this operation."
+  },
+  "cumulative": {
+    "applicable": true,
+    "code": "cumulative_over_grant",
+    "sentence": "Distinct prior postings and this action together exceed the grant for this case."
+  },
+  "outcome": {
+    "applicable": true,
+    "code": "not_established",
+    "sentence": "No independently authenticated resource or rail record establishes the business outcome."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "no-rail",
+  "suite": "r2",
+  "native_format": "ambit-receipt-v1",
+  "revision": "r1",
+  "receiver_revision": "receiver-3+c2",
+  "require_hybrid": false,
+  "manifest_sha256": "51f39f39cb597b6a9515add4993372304c1ab025299c882322b65f91a301eab5",
+  "node": "v24.22.0",
+  "input_sha256": {
+    "envelope": "0c6b0a711d66c448c4798e1e93a97fc35f85d5fc76856972473f5df47f31b798",
+    "trust": "fbeda2fbf1a775683b5b43588ccb2750e8fd8212c9e6ed17152cf0a525055839",
+    "receiver": "fde547f8f2da7ca0100f780dfb9a729b83959899bf218e05d96e56ec262892f3",
+    "readback": "f32ea626b9fc835f8feb62aa55060648793e5f14593725f41679b2c0a99ba130"
+  },
+  "applicable_checks": [
+    "receipt",
+    "authorization",
+    "prior_use",
+    "readback_meaning",
+    "reconciliation",
+    "outcome"
+  ],
+  "checks": {
+    "parent": {
+      "applicable": false,
+      "code": "not_checked",
+      "sentence": "The input has no parent record.",
+      "skip_reason": "The input has no parent record."
+    },
+    "resolution": {
+      "applicable": false,
+      "code": "not_checked",
+      "sentence": "A bare input has no parent pointer.",
+      "skip_reason": "A bare input has no parent pointer."
+    },
+    "receipt": {
+      "applicable": true,
+      "code": "ok",
+      "sentence": "The receipt signatures, action fingerprint and supplied readback digest verified under the supplied trust settings."
+    },
+    "authorization": {
+      "applicable": true,
+      "code": "ok",
+      "sentence": "The call and approval match the supplied terms and delegation at the receiver’s evaluation time."
+    },
+    "prior_use": {
+      "applicable": true,
+      "code": "not_seen",
+      "sentence": "The approval ID was absent from the supplied prior-use snapshot."
+    },
+    "readback_meaning": {
+      "applicable": true,
+      "code": "ok",
+      "sentence": "The mapped target, amount in minor units, currency and status match the receiver’s terms."
+    },
+    "reconciliation": {
+      "applicable": true,
+      "code": "history_absent",
+      "sentence": "No resource history was supplied to count postings for this operation.",
+      "skip_reason": "No resource history was supplied to count postings for this operation."
+    },
+    "outcome": {
+      "applicable": true,
+      "code": "not_established",
+      "sentence": "No independently authenticated resource or rail record establishes the business outcome."
+    }
+  },
+  "evaluated_at": 1797242400
+}

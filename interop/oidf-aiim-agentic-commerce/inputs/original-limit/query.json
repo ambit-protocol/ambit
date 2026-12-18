@@ -1,0 +1,10 @@
+{
+  "action_id": "basket/A",
+  "approval_id": "claimed",
+  "operation_id": "basket",
+  "attempt_ids": [
+    "basket/A"
+  ],
+  "from": 1797508800,
+  "through": 1797508960
+}

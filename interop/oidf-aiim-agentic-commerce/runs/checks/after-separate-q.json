@@ -1,0 +1,49 @@
+{
+  "parent": {
+    "applicable": false,
+    "code": "not_checked",
+    "sentence": "The input has no parent record.",
+    "skip_reason": "The input has no parent record."
+  },
+  "resolution": {
+    "applicable": false,
+    "code": "not_checked",
+    "sentence": "A bare input has no parent pointer.",
+    "skip_reason": "A bare input has no parent pointer."
+  },
+  "receipt": {
+    "applicable": true,
+    "code": "unknown_outcome",
+    "sentence": "The issuer explicitly recorded an unknown outcome."
+  },
+  "authorization": {
+    "applicable": true,
+    "code": "not_checked",
+    "sentence": "The receipt check returned a result other than ok.",
+    "skip_reason": "The receipt check returned a result other than ok."
+  },
+  "prior_use": {
+    "applicable": true,
+    "code": "not_checked",
+    "sentence": "The receipt check returned a result other than ok.",
+    "skip_reason": "The receipt check returned a result other than ok."
+  },
+  "readback_meaning": {
+    "applicable": true,
+    "code": "not_checked",
+    "sentence": "Readback meaning was not checked because the receipt did not verify.",
+    "skip_reason": "Readback meaning was not checked because the receipt did not verify."
+  },
+  "reconciliation": {
+    "applicable": true,
+    "code": "not_checked",
+    "sentence": "The receipt check returned a result other than ok.",
+    "skip_reason": "The receipt check returned a result other than ok."
+  },
+  "outcome": {
+    "applicable": true,
+    "code": "not_checked",
+    "sentence": "The receipt check returned a result other than ok.",
+    "skip_reason": "The receipt check returned a result other than ok."
+  }
+}

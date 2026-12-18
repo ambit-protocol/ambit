@@ -1,0 +1,19 @@
+{
+  "profile": "ambit-receipt-trust-v1",
+  "bindings": [
+    {
+      "issuer": "merchant:shop.example",
+      "synthetic": true,
+      "tool_paths": [
+        "checkout.purchase"
+      ],
+      "keys": [
+        {
+          "algorithm": "Ed25519",
+          "keyid": "d70c3e5728575fb9704efea2f63780fdcbe62229e4caecaee93671cebd90c4d6",
+          "public_key": "MCowBQYDK2VwAyEA4gysBR6iBS1NEYPnme/tTmaTO9CY7WkoDQFyOyWlgj4="
+        }
+      ]
+    }
+  ]
+}

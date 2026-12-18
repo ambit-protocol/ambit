@@ -1,0 +1,68 @@
+{
+  "profile": "ambit-expectation-v1",
+  "evaluated_at": 1797508900,
+  "action": {
+    "id": "M/A",
+    "tool_path": "checkout.purchase",
+    "semantics": {
+      "purchase_id": "M",
+      "revision": "R1",
+      "operation": "purchase",
+      "target": "test-payee-17",
+      "merchant": "merchant:shop.example",
+      "payee_role": "seller",
+      "principal": "buyer:test-10",
+      "items": [
+        {
+          "sku": "running-shoes-10",
+          "quantity": 1,
+          "amount": {
+            "unit": "GBP",
+            "scale": "2",
+            "value": "11800"
+          }
+        }
+      ],
+      "shipping": {
+        "unit": "GBP",
+        "scale": "2",
+        "value": "800"
+      },
+      "amount": {
+        "unit": "GBP",
+        "scale": "2",
+        "value": "12600"
+      },
+      "expires_at": 1797512400
+    }
+  },
+  "approval": {
+    "id": "only-M",
+    "decision": "approve",
+    "approver": "buyer:test-10",
+    "delegation_ref": "grant-M",
+    "action_id": "M/A",
+    "semantic_fingerprint": "907192d820a3c38346a5a6526ada66ec0d6a7415af501fb59b095d18d3e262b9"
+  },
+  "delegation": {
+    "id": "grant-M",
+    "approver": "buyer:test-10",
+    "tool_path": "checkout.purchase",
+    "operation": "purchase",
+    "target": "test-payee-17",
+    "limit": {
+      "unit": "GBP",
+      "scale": "2",
+      "value": "12600"
+    },
+    "expires_at": 1797512400
+  },
+  "seen_approval_ids": [],
+  "readback_mapping": {
+    "target": "/target",
+    "amount_minor": "/amount/value",
+    "currency": "/amount/unit",
+    "status": "/status",
+    "expected_status": "charged"
+  }
+}

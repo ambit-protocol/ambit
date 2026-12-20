@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "controls": {
+    "no-rail": {"receipt": "ok", "readback_meaning": "ok", "outcome": "not_established"},
+    "retry-missing": {"reconciliation": "history_absent"},
+    "retry-once": {"reconciliation": "single_effect", "outcome": "not_established"},
+    "retry-twice": {"reconciliation": "duplicate_effect", "outcome": "not_established"},
+    "retry-short": {"reconciliation": "history_incomplete"},
+    "retry-empty": {"reconciliation": "history_incomplete"},
+    "grant-repeated": {"cumulative": "within_grant"},
+    "X-AT-shared": {"child": "child_verified", "reconciliation": "single_effect"},
+    "X-AT-shared-two": {"child": "child_verified", "reconciliation": "duplicate_effect"},
+    "valid-hybrid": {"receipt": "ok"},
+    "changed-amount": {"receipt": "invalid_signature"}
+  },
+  "target": {
+    "approvedRefunds": [
+      {"order": "R7", "revision": 3, "approval": "P7", "payee": "acct-A", "usdCents": 2500},
+      {"order": "R8", "revision": 1, "approval": "P8", "payee": "acct-A", "usdCents": 2500}
+    ],
+    "registrations": [
+      {"id": "S7", "order": "R7", "revision": 3, "attempt": "a1"}
+    ]
+  },
+  "events": {
+    "lost": {"kind": "reply_lost", "attempt": "a1", "order": "R7", "revision": 3, "approval": "P7", "payee": "acct-A", "usdCents": 2500},
+    "retry": {"kind": "request", "attempt": "a2", "order": "R7", "revision": 3, "approval": "P7", "payee": "acct-A", "usdCents": 2500},
+    "again": {"kind": "request", "attempt": "a3", "order": "R7", "revision": 3, "approval": "P7", "payee": "acct-A", "usdCents": 2500},
+    "second": {"kind": "request", "attempt": "a2", "order": "R8", "revision": 1, "approval": "P8", "payee": "acct-A", "usdCents": 2500},
+    "relabeled": {"kind": "request", "attempt": "a2", "order": "R8", "revision": 1, "approval": "P7", "payee": "acct-A", "usdCents": 2500},
+    "oldRevision": {"kind": "request", "attempt": "a2", "order": "R7", "revision": 2, "approval": "P7", "payee": "acct-A", "usdCents": 2500},
+    "changedPayee": {"kind": "request", "attempt": "a2", "order": "R7", "revision": 3, "approval": "P7", "payee": "acct-B", "usdCents": 2500},
+    "posted": {
+      "kind": "target_readback", "registration": "S7", "attempt": "a1", "status": "posted", "posting": "L9",
+      "ledger": {"id": "L9", "order": "R7", "revision": 3, "payee": "acct-A", "usdCents": 2500}
+    },
+    "wrongPosting": {
+      "kind": "target_readback", "registration": "S7", "attempt": "a1", "status": "posted", "posting": "L9",
+      "ledger": {"id": "L8", "order": "R7", "revision": 3, "payee": "acct-A", "usdCents": 2500}
+    },
+    "open": {"kind": "target_readback", "registration": "S7", "attempt": "a1", "status": "not_executed", "closed": false},
+    "closed": {"kind": "target_readback", "registration": "S7", "attempt": "a1", "status": "not_executed", "closed": true}
+  },
+  "cases": {
+    "reply-lost": [["lost", "UNRESOLVED"]],
+    "new-attempt": [["lost", "UNRESOLVED"], ["retry", "HOLD"]],
+    "posted-duplicate": [["lost", "UNRESOLVED"], ["posted", "POSTED"], ["retry", "REJECT_DUPLICATE"]],
+    "wrong-posting": [["lost", "UNRESOLVED"], ["wrongPosting", "MISMATCH"], ["retry", "HOLD"]],
+    "still-open": [["lost", "UNRESOLVED"], ["open", "UNRESOLVED"], ["retry", "HOLD"]],
+    "release-once": [["lost", "UNRESOLVED"], ["closed", "RELEASED"], ["retry", "ACCEPT"], ["again", "HOLD"]],
+    "stale-closure": [["lost", "UNRESOLVED"], ["closed", "RELEASED"], ["retry", "ACCEPT"], ["closed", "MISMATCH"], ["again", "HOLD"]],
+    "second-order": [["lost", "UNRESOLVED"], ["posted", "POSTED"], ["second", "ACCEPT"]],
+    "reused-approval": [["lost", "UNRESOLVED"], ["posted", "POSTED"], ["relabeled", "MISMATCH"]],
+    "old-revision": [["lost", "UNRESOLVED"], ["oldRevision", "MISMATCH"]],
+    "changed-payee": [["lost", "UNRESOLVED"], ["changedPayee", "MISMATCH"]]
+  }
+}

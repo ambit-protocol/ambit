@@ -1,8 +1,20 @@
 # ambit
 
-> 名称待商标清查。The project name is provisional pending trademark clearance.
+An agent says it sent the refund. Ambit lets the receiver check, without asking the agent: was this the action that was approved, how many times did it take effect, and what was known when it was sent?
+
+It runs offline, has no dependencies and needs no account. This is a draft, and the name is provisional until trademark clearance is finished.
 
 Ambit is the receiver’s check for one effectful agent action, such as a refund. Check a tamper-evident receipt directly or resolve it from a TRACE record or Capsule. Compare the action with independent approval records, inspect the bound readback and count postings in a supplied resource history. Each finding has its own scope.
+
+## Run offline
+
+Use Node.js 24.22.0 with Ed25519 and ML-DSA-65 support, as in [CI](.github/workflows/conformance.yml). The verifier and tests use Node.js built-ins. No install, account or network access is needed to run them.
+
+```sh
+node --run test
+```
+
+The equivalent npm command is `npm test`. This checks the [37 fixed cases](test-vectors/ambit-receipt-v1/fixed/manifest.json), repeats them with fresh keys, runs CLI and input tests, and checks 36 e1, 15 c1, 30 r2, 30 r3 and 17 c2 cases (165 cases in all). See the [suite index](MANIFEST.json) and [separate conformance claims](IMPLEMENTING.md). For just the fixed set, run `node test-vectors/ambit-receipt-v1/check.mjs`.
 
 ## Boundaries
 
@@ -27,16 +39,6 @@ Ambit specifies three decisions a receiver can reproduce across carriers.
 The receiver authenticates approvals, grant terms, mappings, history coverage, clocks, key pins and snapshots. Keep the per-check codes, sentences and skip reasons. A valid parent can cite an invalid child in either direction (`X-TA-bad-child`, `X-AT-bad-child`, `X-AC-bad-child`).
 
 **Hosting option.** TRACE could host Ambit as a named profile with its own rules, result codes, [case suite](MANIFEST.json) and [conformance claim](IMPLEMENTING.md#exact-claim-for-revision-r1). Keep the receiver reports separate from TRACE verification and the 37-case r1 CLI claim separate from optional suites. Preserve equivalent checks for `bare-refund`, `trace-refund` and `capsule-refund`. This is a proposal.
-
-## Run offline
-
-Use Node.js 24.22.0 with Ed25519 and ML-DSA-65 support, as in [CI](.github/workflows/conformance.yml). The verifier and tests use Node.js built-ins. No install, account or network access is needed to run them.
-
-```sh
-node --run test
-```
-
-The equivalent npm command is `npm test`. This checks the [37 fixed cases](test-vectors/ambit-receipt-v1/fixed/manifest.json), repeats them with fresh keys, runs CLI and input tests, and checks 36 e1, 15 c1, 30 r2, 30 r3 and 17 c2 cases (165 cases in all). See the [suite index](MANIFEST.json) and [separate conformance claims](IMPLEMENTING.md). For just the fixed set, run `node test-vectors/ambit-receipt-v1/check.mjs`.
 
 ## Four problems to reproduce
 

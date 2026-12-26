@@ -154,3 +154,23 @@ test('fresh keys reproduce the fixed manifest and every CLI result', t => {
     assert.equal(result.status, 0, result.stdout + result.stderr);
   }
 });
+
+test('a file in another declared format keeps its result and names that format on stderr', t => {
+  const file = join(temporaryDirectory(t), 'evidence.json');
+  const receipt = getJson(join(fixed, 'valid-ed25519.json'));
+  for (const [data, name] of [
+    [{ schema_version: 'example.evidence.v2', records: [] }, 'example.evidence.v2'],
+    [{ schemaVersion: 'example.evidence.v3' }, 'example.evidence.v3'],
+    [{ ...receipt, payloadType: 'application/vnd.example.log+json' }, 'application/vnd.example.log+json'],
+  ]) {
+    putJson(file, data);
+    const result = run(tmpdir(), ['verify', file]);
+    assert.equal(result.status, 2);
+    assert.equal(result.stdout, JSON.stringify({ format: profile, code: 'invalid_receipt' }) + '\n');
+    assert.ok(result.stderr.startsWith(`This file declares ${name}, `), result.stderr);
+  }
+  for (const data of [{ schema: 'two words' }, { schema: 'a\u001b[31m' }, { schema: 'x'.repeat(121) }, [], null, { ...receipt, extra: 1 }]) {
+    putJson(file, data);
+    expectResult(run(tmpdir(), ['verify', file]), 2, 'invalid_receipt');
+  }
+});

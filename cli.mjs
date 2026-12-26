@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, isAbsolute, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
-  AMBIT_FORMAT, CAVA_FORMAT, AmbitReceiptError, isReceiptDigest,
+  AMBIT_FORMAT, AMBIT_PAYLOAD_TYPE, CAVA_FORMAT, AmbitReceiptError, isReceiptDigest,
   parseReceiptJson, verifyAmbitReceipt, verifyCavaDigest,
 } from './src/verify.mjs';
 import { isObject, sha256 } from './src/protocol.mjs';
@@ -62,6 +62,15 @@ function readEvidenceMap(file) {
   return ref => Object.hasOwn(paths, ref) ? readLocalFile(join(dirname(file), paths[ref])) : undefined;
 }
 
+// Some other evidence file, not a damaged receipt: name the format it declares.
+function declaredFormat(bytes) {
+  try {
+    const { payloadType, schema_version: snake, schemaVersion, schema } = parseReceiptJson(bytes);
+    const name = [payloadType, snake, schemaVersion, schema].find(value => typeof value === 'string');
+    return name !== AMBIT_PAYLOAD_TYPE && !formatOptions.has(name) && /^[\w./+:-]{1,120}$/.test(name) ? name : undefined;
+  } catch { return undefined; }
+}
+
 function runPositionedVerify(args, write) {
   let format = AMBIT_FORMAT, parsed;
   try { parsed = parseArgs({ args, options: positionedVerifyOptions, allowPositionals: true }); }
@@ -79,9 +88,9 @@ function runPositionedVerify(args, write) {
   const [file] = positionals;
   const requireHybrid = values['require-hybrid']?.[0];
   if (requireHybrid && format !== AMBIT_FORMAT) return writeResult(write, format, 'invalid_signature');
-  let code;
+  let code, bytes;
   try {
-    const bytes = readLocalFile(file);
+    bytes = readLocalFile(file);
     if (format === AMBIT_FORMAT) {
       const trust = values.trust?.[0], evidenceMap = values['evidence-map']?.[0];
       code = verifyAmbitReceipt(bytes, {
@@ -100,6 +109,8 @@ function runPositionedVerify(args, write) {
   } catch (error) {
     code = resultCode(error);
   }
+  const other = code === 'invalid_receipt' && format === AMBIT_FORMAT && bytes && declaredFormat(bytes);
+  if (other) console.error(`This file declares ${other}, which is not an ${AMBIT_FORMAT}. Use the verifier published for that format.`);
   return writeResult(write, format, code);
 }
 

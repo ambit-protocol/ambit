@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The CLI names the declared format on stderr when it is given a file in another evidence format. The JSON result on stdout and the exit codes are unchanged.
 - Added `test-vectors/reply-loss-1`: 11 synthetic, illustrative scenarios for retries after a lost reply (hold while unresolved, refuse after a confirmed posting, release once after definitive closure, accept a separately approved second order), plus 11 existing controls. They are worked examples for discussion, not a conformance suite; the r1 profile, verifier, vectors and CLI exit codes are unchanged.
 - Added citation adapter c2 with 17 cases, bringing the local total to 165. The 148 earlier cases retain their expected results. The r1 profile, verifier, vectors and CLI exit codes are unchanged.
 - Added separate outward pointer, digest and child findings for TRACE records and Capsule producer envelopes. The receiver supplies detached native results. The fixtures retain native signature failures and matching positive controls.

@@ -1,6 +1,6 @@
 # Contributing
 
-For the local draft, keep proposed changes and evidence with the project team. After publication, open a project issue for discussion and link a focused pull request. Follow [SECURITY.md](SECURITY.md) for confidential reports.
+Open a project issue for discussion and link a focused pull request. Follow [SECURITY.md](SECURITY.md) for confidential reports.
 
 ## Propose a specification change
 

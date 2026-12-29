@@ -39,6 +39,8 @@ The local scope and governance inputs have no repository revision. Local referen
 | `package.json` | A1, A2, A4, D `sdk/package.json` | New private placeholder, scripts and built-in-only runtime. |
 | `tools/rename.mjs` | Local naming requirement | New private draft copy utility. No upstream file. |
 | `.github/workflows/conformance.yml` | S `.github/workflows/consumers.yml` | MIT workflow adapted to one offline test job. Action pins retained. |
+| `.github/workflows/codeql.yml` | Local workflow | Static analysis for JavaScript and TypeScript. Uses the checkout revision from the conformance workflow. |
+| `.github/dependabot.yml` | Local configuration | Groups monthly workflow action updates into one pull request. |
 | `cli.mjs` | D `sdk/receiptCli.mjs`, `sdk/cli.js` (dispatch reference) | MIT verification branch with standalone entry point. No emission or product mode. |
 | `src/verify.mjs` | D `sdk/ambit-receipt.mjs` | MIT subset. Strict parsing, trust, signatures, evidence and historical digest logic. Removed issuance. |
 | `src/protocol.mjs` | D `sdk/runtime/protocol.mjs` | MIT subset. Object checks, canonical JSON and SHA-256 only. |

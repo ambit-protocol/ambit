@@ -1,16 +1,16 @@
 # Release procedure
 
-This is a private, unreleased draft. [Conformance CI](.github/workflows/conformance.yml) runs tests. The manual
+The repository is public. No version has been released yet.
+[Conformance CI](.github/workflows/conformance.yml) runs tests. The manual
 [release rehearsal](.github/workflows/release.yml) runs the tests, builds a
 source tarball with npm pack and reruns the tests from the extracted package.
 It records build metadata and hashes in provenance.json and SHA256SUMS. These
-are local build records without a cryptographic attestation. A private repository
-retains the rehearsal files for three days as a CI artifact. Otherwise the files
-remain on the temporary runner. There is no publishing job.
+are local build records without a cryptographic attestation. In this public
+repository, the files remain on the temporary runner. There is no publishing job.
 
 ## Name
 
-The project label is the lowercase package name. To prepare a renamed copy, run `node tools/rename.mjs new-name` once from the draft root. It creates a new sibling folder, sets the package name and README heading, and leaves the original intact. The command name follows the package name. Run `node --run test` in the copy. Keep the clearance note until the owner confirms the name.
+The project label is the lowercase package name. To prepare a renamed copy, run `node tools/rename.mjs new-name` once from the repository root. It creates a new sibling folder, sets the package name and README heading, and leaves the original intact. The command name follows the package name. Run `node --run test` in the copy. Keep the clearance note until the owner confirms the name.
 
 Profile identifiers, media types, fixture IDs, source paths and v1 filenames identify an existing format. Preserve them across project renames. Renaming signed fields or the media type requires a separately reviewed profile revision, regenerated inputs and compatibility tests.
 
